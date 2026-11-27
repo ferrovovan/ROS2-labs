@@ -1,0 +1,8 @@
+QStandardPaths: XDG_RUNTIME_DIR not set, defaulting to '/tmp/runtime-root'
+[INFO] [1795794698.912466281] [turtlesim]: Starting turtlesim with node name /turtlesim
+[INFO] [1795794698.924678562] [turtlesim]: Spawning turtle [turtle1] at x=[5.544445], y=[5.544445], theta=[0.000000]
+amdgpu: os_same_file_description couldn't determine if two DRM fds reference the same file description.
+If they do, bad things may happen!
+amdgpu: drmGetDevice2 failed.
+[INFO] [1795794990.364107814] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+A_EXIT=0

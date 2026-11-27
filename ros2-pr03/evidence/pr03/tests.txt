@@ -1,0 +1,20 @@
+============================= test session starts ==============================
+platform linux -- Python 3.10.12, pytest-6.2.5, py-1.10.0, pluggy-0.13.0 -- /usr/bin/python3
+cachedir: .pytest_cache
+rootdir: /work/ros2-pr03/src/patrol
+plugins: ament-copyright-0.12.15, ament-flake8-0.12.15, ament-lint-0.12.15, ament-pep257-0.12.15, ament-xmllint-0.12.15, launch-testing-1.0.14, launch-testing-ros-0.19.14, colcon-core-0.21.1
+collecting ... collected 5 items
+
+src/patrol/test/test_command_from_pose.py::test_no_pose_yields_zero_command PASSED [ 20%]
+src/patrol/test/test_command_from_pose.py::test_normal_pose_yields_forward_command PASSED [ 40%]
+src/patrol/test/test_copyright.py::test_copyright SKIPPED (No copyri...) [ 60%]
+src/patrol/test/test_flake8.py::test_flake8 PASSED                       [ 80%]
+src/patrol/test/test_pep257.py::test_pep257 PASSED                       [100%]
+
+=============================== warnings summary ===============================
+test/test_flake8.py::test_flake8
+test/test_flake8.py::test_flake8
+  Warning: SelectableGroups dict interface is deprecated. Use select.
+
+-- Docs: https://docs.pytest.org/en/stable/warnings.html
+=================== 4 passed, 1 skipped, 2 warnings in 1.05s ===================

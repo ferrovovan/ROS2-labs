@@ -1,0 +1,13 @@
+Starting >>> patrol
+Finished <<< patrol [1.62s]
+
+Summary: 1 package finished [1.89s]
+build_exit=0
+E   ModuleNotFoundError: No module named 'ament_pep257'
+=========================== short test summary info ============================
+ERROR src/patrol/test/test_command_from_pose.py
+ERROR src/patrol/test/test_copyright.py
+ERROR src/patrol/test/test_flake8.py
+ERROR src/patrol/test/test_pep257.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 4 errors during collection !!!!!!!!!!!!!!!!!!!!
+============================== 4 errors in 0.08s ===============================

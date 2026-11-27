@@ -1,0 +1,25 @@
+=== turtle1/cmd_vel info ===
+Publisher count: 1
+Subscription count: 1
+=== hz ===
+average rate: 9.968
+	min: 0.099s max: 0.104s std dev: 0.00117s window: 11
+average rate: 9.999
+	min: 0.096s max: 0.104s std dev: 0.00143s window: 22
+average rate: 10.000
+	min: 0.096s max: 0.104s std dev: 0.00131s window: 33
+average rate: 10.000
+	min: 0.096s max: 0.104s std dev: 0.00115s window: 43
+average rate: 10.000
+	min: 0.096s max: 0.104s std dev: 0.00105s window: 54
+average rate: 10.000
+	min: 0.096s max: 0.104s std dev: 0.00097s window: 65
+average rate: 10.000
+	min: 0.096s max: 0.104s std dev: 0.00091s window: 75
+average rate: 9.999
+	min: 0.096s max: 0.104s std dev: 0.00093s window: 85
+exit=124
+=== pose 1 ===
+x: 4.191389083862305
+=== pose 2 ===
+x: 6.13880729675293

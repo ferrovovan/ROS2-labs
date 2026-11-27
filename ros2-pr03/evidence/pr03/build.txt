@@ -1,0 +1,4 @@
+Starting >>> patrol
+Finished <<< patrol [3.19s]
+
+Summary: 1 package finished [4.05s]
