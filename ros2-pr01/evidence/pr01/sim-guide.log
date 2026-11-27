@@ -1,0 +1,4 @@
+QStandardPaths: XDG_RUNTIME_DIR not set, defaulting to '/tmp/runtime-root'
+[INFO] [1795163868.516790428] [turtlesim]: Starting turtlesim with node name /turtlesim
+[INFO] [1795163868.526077690] [turtlesim]: Spawning turtle [turtle1] at x=[5.544445], y=[5.544445], theta=[0.000000]
+[INFO] [1795163987.288850415] [rclcpp]: signal_handler(SIGINT/SIGTERM)

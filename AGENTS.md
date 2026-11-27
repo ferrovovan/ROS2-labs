@@ -107,9 +107,8 @@ https://ros.lms.ci.nsu.ru/course
   и `.gitverse/workflows/submission.yml`; старый `.github/workflows/ci.yml` (layout ПР01) удалён.
   В ros2-pr02–pr06 локальных CI по-прежнему нет — не требуется, проверка корневая.
 - `term.sh` есть только в ros2-pr02 (шаблон окон).
-- ros2-pr01 — ВЛОЖЕННЫЙ git-репозиторий (own .git, remote gitverse.ru/virusapex/ros2-pr01);
-  родительский git покажет его как gitlink/пустой каталог. Незакоммиченное в pr01:
-  правки evidence-логов + GUIDE.md, pose_probe.py, send.sh, term.sh (не в его git).
+- ros2-pr01 с 2026-11-27 — обычные файлы в этом репозитории (вложенный .git скрыт;
+  история зеркала — на gitverse.ru/virusapex/ros2-pr01, бэкап .git в /tmp).
 - build/install/log и .pytest_cache/__pycache__ — игнор добавлен во все `ros2-pr0*/.gitignore`
   (2026-11-27); раньше pr03–pr06 не имели .gitignore вообще и `git add` тащил ~80–150
   артефактов на практику.

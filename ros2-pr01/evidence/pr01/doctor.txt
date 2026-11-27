@@ -1,0 +1,415 @@
+
+   NETWORK CONFIGURATION
+inet         : 127.0.0.1
+inet4        : ['127.0.0.1']
+inet6        : ['::1']
+netmask      : 255.0.0.0
+device       : lo
+flags        : 73<UP,LOOPBACK,RUNNING>
+mtu          : 65536
+inet         : 172.17.0.2
+inet4        : ['172.17.0.2']
+ether        : 5a:84:91:d7:8e:ed
+inet6        : ['2001:db8:1::2', 'fe80::5884:91ff:fed7:8eed%eth0']
+netmask      : 255.255.0.0
+device       : eth0
+flags        : 4163<UP,BROADCAST,RUNNING,MULTICAST>
+mtu          : 1500
+broadcast    : 172.17.255.255
+
+   PACKAGE VERSIONS
+action_msgs                               : latest=1.2.3, local=1.2.3
+actionlib_msgs                            : latest=4.9.2, local=4.9.2
+ament_cmake                               : latest=1.3.14, local=1.3.14
+ament_cmake_auto                          : latest=1.3.14, local=1.3.14
+ament_cmake_copyright                     : latest=0.12.15, local=0.12.15
+ament_cmake_core                          : latest=1.3.14, local=1.3.14
+ament_cmake_cppcheck                      : latest=0.12.15, local=0.12.15
+ament_cmake_cpplint                       : latest=0.12.15, local=0.12.15
+ament_cmake_export_definitions            : latest=1.3.14, local=1.3.14
+ament_cmake_export_dependencies           : latest=1.3.14, local=1.3.14
+ament_cmake_export_include_directories    : latest=1.3.14, local=1.3.14
+ament_cmake_export_interfaces             : latest=1.3.14, local=1.3.14
+ament_cmake_export_libraries              : latest=1.3.14, local=1.3.14
+ament_cmake_export_link_flags             : latest=1.3.14, local=1.3.14
+ament_cmake_export_targets                : latest=1.3.14, local=1.3.14
+ament_cmake_flake8                        : latest=0.12.15, local=0.12.15
+ament_cmake_gen_version_h                 : latest=1.3.14, local=1.3.14
+ament_cmake_gmock                         : latest=1.3.14, local=1.3.14
+ament_cmake_gtest                         : latest=1.3.14, local=1.3.14
+ament_cmake_include_directories           : latest=1.3.14, local=1.3.14
+ament_cmake_libraries                     : latest=1.3.14, local=1.3.14
+ament_cmake_lint_cmake                    : latest=0.12.15, local=0.12.15
+ament_cmake_pep257                        : latest=0.12.15, local=0.12.15
+ament_cmake_pytest                        : latest=1.3.14, local=1.3.14
+ament_cmake_python                        : latest=1.3.14, local=1.3.14
+ament_cmake_ros                           : latest=0.10.1, local=0.10.0
+ament_cmake_target_dependencies           : latest=1.3.14, local=1.3.14
+ament_cmake_test                          : latest=1.3.14, local=1.3.14
+ament_cmake_uncrustify                    : latest=0.12.15, local=0.12.15
+ament_cmake_version                       : latest=1.3.14, local=1.3.14
+ament_cmake_xmllint                       : latest=0.12.15, local=0.12.15
+ament_copyright                           : latest=0.12.15, local=0.12.15
+ament_cppcheck                            : latest=0.12.15, local=0.12.15
+ament_cpplint                             : latest=0.12.15, local=0.12.15
+ament_flake8                              : latest=0.12.15, local=0.12.15
+ament_index_cpp                           : latest=1.4.1, local=1.4.1
+ament_index_python                        : latest=1.4.1, local=1.4.1
+ament_lint                                : latest=0.12.15, local=0.12.15
+ament_lint_auto                           : latest=0.12.15, local=0.12.15
+ament_lint_cmake                          : latest=0.12.15, local=0.12.15
+ament_lint_common                         : latest=0.12.15, local=0.12.15
+ament_package                             : latest=0.14.2, local=0.14.2
+ament_pep257                              : latest=0.12.15, local=0.12.15
+ament_uncrustify                          : latest=0.12.15, local=0.12.15
+ament_xmllint                             : latest=0.12.15, local=0.12.15
+builtin_interfaces                        : latest=1.2.3, local=1.2.3
+class_loader                              : latest=2.2.0, local=2.2.0
+common_interfaces                         : latest=4.9.2, local=4.9.2
+composition_interfaces                    : latest=1.2.3, local=1.2.3
+console_bridge_vendor                     : latest=1.4.1, local=1.4.1
+diagnostic_msgs                           : latest=4.9.2, local=4.9.2
+domain_coordinator                        : latest=0.10.1, local=0.10.0
+fastrtps_cmake_module                     : latest=2.2.4, local=2.2.4
+geometry_msgs                             : latest=4.9.2, local=4.9.2
+launch                                    : latest=1.0.15, local=1.0.14
+launch_ros                                : latest=0.19.14, local=0.19.14
+launch_testing                            : latest=1.0.15, local=1.0.14
+launch_testing_ament_cmake                : latest=1.0.15, local=1.0.14
+launch_testing_ros                        : latest=0.19.14, local=0.19.14
+launch_xml                                : latest=1.0.15, local=1.0.14
+launch_yaml                               : latest=1.0.15, local=1.0.14
+libstatistics_collector                   : latest=1.3.4, local=1.3.4
+libyaml_vendor                            : latest=1.2.2, local=1.2.2
+lifecycle_msgs                            : latest=1.2.3, local=1.2.3
+nav_msgs                                  : latest=4.9.2, local=4.9.2
+osrf_pycommon                             : latest=2.1.6, local=2.1.6
+pluginlib                                 : latest=5.1.5, local=5.1.4
+python_cmake_module                       : latest=0.10.0, local=0.10.0
+rcl                                       : latest=5.3.13, local=5.3.13
+rcl_action                                : latest=5.3.13, local=5.3.13
+rcl_interfaces                            : latest=1.2.3, local=1.2.3
+rcl_lifecycle                             : latest=5.3.13, local=5.3.13
+rcl_logging_interface                     : latest=2.3.2, local=2.3.2
+rcl_logging_spdlog                        : latest=2.3.2, local=2.3.2
+rcl_yaml_param_parser                     : latest=5.3.13, local=5.3.13
+rclcpp                                    : latest=16.0.21, local=16.0.19
+rclcpp_action                             : latest=16.0.21, local=16.0.19
+rclcpp_components                         : latest=16.0.21, local=16.0.19
+rclcpp_lifecycle                          : latest=16.0.21, local=16.0.19
+rclpy                                     : latest=3.3.22, local=3.3.21
+rcpputils                                 : latest=2.4.7, local=2.4.7
+rcutils                                   : latest=5.1.10, local=5.1.9
+rmw                                       : latest=6.1.4, local=6.1.3
+rmw_dds_common                            : latest=1.6.0, local=1.6.0
+rmw_fastrtps_cpp                          : latest=6.2.10, local=6.2.10
+rmw_fastrtps_shared_cpp                   : latest=6.2.10, local=6.2.10
+rmw_implementation                        : latest=2.8.5, local=2.8.5
+rmw_implementation_cmake                  : latest=6.1.4, local=6.1.3
+ros2action                                : latest=0.18.20, local=0.18.19
+ros2cli                                   : latest=0.18.20, local=0.18.19
+ros2cli_common_extensions                 : latest=0.1.2, local=0.1.2
+ros2component                             : latest=0.18.20, local=0.18.19
+ros2doctor                                : latest=0.18.20, local=0.18.19
+ros2interface                             : latest=0.18.20, local=0.18.19
+ros2launch                                : latest=0.19.14, local=0.19.14
+ros2lifecycle                             : latest=0.18.20, local=0.18.19
+ros2multicast                             : latest=0.18.20, local=0.18.19
+ros2node                                  : latest=0.18.20, local=0.18.19
+ros2param                                 : latest=0.18.20, local=0.18.19
+ros2pkg                                   : latest=0.18.20, local=0.18.19
+ros2plugin                                : latest=5.1.5, local=5.1.4
+ros2run                                   : latest=0.18.20, local=0.18.19
+ros2service                               : latest=0.18.20, local=0.18.19
+ros2topic                                 : latest=0.18.20, local=0.18.19
+ros_core                                  : latest=0.10.0, local=0.10.0
+ros_environment                           : latest=3.2.2, local=3.2.2
+ros_workspace                             : latest=1.0.2, local=1.0.2
+rosgraph_msgs                             : latest=1.2.3, local=1.2.3
+rosidl_adapter                            : latest=3.1.9, local=3.1.9
+rosidl_cli                                : latest=3.1.9, local=3.1.9
+rosidl_cmake                              : latest=3.1.9, local=3.1.9
+rosidl_default_generators                 : latest=1.2.1, local=1.2.1
+rosidl_default_runtime                    : latest=1.2.1, local=1.2.1
+rosidl_generator_c                        : latest=3.1.9, local=3.1.9
+rosidl_generator_cpp                      : latest=3.1.9, local=3.1.9
+rosidl_generator_py                       : latest=0.14.6, local=0.14.6
+rosidl_generator_rs                       : latest=0.5.0, local=0.4.12
+rosidl_parser                             : latest=3.1.9, local=3.1.9
+rosidl_runtime_c                          : latest=3.1.9, local=3.1.9
+rosidl_runtime_cpp                        : latest=3.1.9, local=3.1.9
+rosidl_runtime_py                         : latest=0.9.3, local=0.9.3
+rosidl_typesupport_c                      : latest=2.0.2, local=2.0.2
+rosidl_typesupport_cpp                    : latest=2.0.2, local=2.0.2
+rosidl_typesupport_fastrtps_c             : latest=2.2.4, local=2.2.4
+rosidl_typesupport_fastrtps_cpp           : latest=2.2.4, local=2.2.4
+rosidl_typesupport_interface              : latest=3.1.9, local=3.1.9
+rosidl_typesupport_introspection_c        : latest=3.1.9, local=3.1.9
+rosidl_typesupport_introspection_cpp      : latest=3.1.9, local=3.1.9
+rpyutils                                  : latest=0.2.2, local=0.2.2
+sensor_msgs                               : latest=4.9.2, local=4.9.2
+shape_msgs                                : latest=4.9.2, local=4.9.2
+spdlog_vendor                             : latest=1.3.1, local=1.3.1
+sros2                                     : latest=0.10.9, local=0.10.9
+sros2_cmake                               : latest=0.10.9, local=0.10.9
+statistics_msgs                           : latest=1.2.3, local=1.2.3
+std_msgs                                  : latest=4.9.2, local=4.9.2
+std_srvs                                  : latest=4.9.2, local=4.9.2
+stereo_msgs                               : latest=4.9.2, local=4.9.2
+tinyxml2_vendor                           : latest=0.7.7, local=0.7.7
+tracetools                                : latest=4.1.2, local=4.1.2
+trajectory_msgs                           : latest=4.9.2, local=4.9.2
+uncrustify_vendor                         : latest=2.0.2, local=2.0.2
+unique_identifier_msgs                    : latest=2.2.1, local=2.2.1
+visualization_msgs                        : latest=4.9.2, local=4.9.2
+actuator_msgs                             : latest=0.0.1, local=0.0.1
+camera_calibration                        : latest=3.0.9, local=3.0.9
+camera_calibration_parsers                : latest=3.1.13, local=3.1.13
+camera_info_manager                       : latest=3.1.13, local=3.1.13
+compressed_depth_image_transport          : latest=2.5.5, local=2.5.5
+compressed_image_transport                : latest=2.5.5, local=2.5.5
+depth_image_proc                          : latest=3.0.9, local=3.0.9
+desktop_full                              : latest=0.10.0, local=0.10.0
+diagnostic_updater                        : latest=4.0.7, local=4.0.7
+filters                                   : latest=2.2.2, local=2.2.2
+gps_msgs                                  : latest=3.1.1, local=3.1.0
+image_common                              : latest=3.1.13, local=3.1.13
+image_pipeline                            : latest=3.0.9, local=3.0.9
+image_proc                                : latest=3.0.9, local=3.0.9
+image_publisher                           : latest=3.0.9, local=3.0.9
+image_rotate                              : latest=3.0.9, local=3.0.9
+image_transport_plugins                   : latest=2.5.5, local=2.5.5
+image_view                                : latest=3.0.9, local=3.0.9
+laser_filters                             : latest=2.0.9, local=2.0.9
+pcl_ros                                   : latest=2.4.5, local=2.4.5
+perception                                : latest=0.10.0, local=0.10.0
+perception_pcl                            : latest=2.4.5, local=2.4.5
+ros_gz_bridge                             : latest=0.244.26, local=0.244.25
+ros_gz_image                              : latest=0.244.26, local=0.244.25
+ros_gz_interfaces                         : latest=0.244.26, local=0.244.25
+ros_gz_sim                                : latest=0.244.26, local=0.244.25
+ros_gz_sim_demos                          : latest=0.244.26, local=0.244.25
+ros_ign_bridge                            : latest=0.244.26, local=0.244.25
+ros_ign_gazebo                            : latest=0.244.26, local=0.244.25
+ros_ign_gazebo_demos                      : latest=0.244.26, local=0.244.25
+ros_ign_image                             : latest=0.244.26, local=0.244.25
+ros_ign_interfaces                        : latest=0.244.26, local=0.244.25
+sdformat_urdf                             : latest=1.0.1, local=1.0.1
+simulation                                : latest=0.10.0, local=0.10.0
+stereo_image_proc                         : latest=3.0.9, local=3.0.9
+theora_image_transport                    : latest=2.5.5, local=2.5.5
+tracetools_image_pipeline                 : latest=3.0.9, local=3.0.9
+vision_msgs                               : latest=4.1.1, local=4.1.1
+vision_opencv                             : latest=3.2.1, local=3.2.1
+xacro                                     : latest=2.1.1, local=2.1.1
+action_tutorials_cpp                      : latest=0.20.10, local=0.20.9
+action_tutorials_interfaces               : latest=0.20.10, local=0.20.9
+action_tutorials_py                       : latest=0.20.10, local=0.20.9
+angles                                    : latest=1.15.0, local=1.15.0
+composition                               : latest=0.20.10, local=0.20.9
+cv_bridge                                 : latest=3.2.1, local=3.2.1
+demo_nodes_cpp                            : latest=0.20.10, local=0.20.9
+demo_nodes_cpp_native                     : latest=0.20.10, local=0.20.9
+demo_nodes_py                             : latest=0.20.10, local=0.20.9
+depthimage_to_laserscan                   : latest=2.5.1, local=2.5.1
+desktop                                   : latest=0.10.0, local=0.10.0
+dummy_map_server                          : latest=0.20.10, local=0.20.9
+dummy_robot_bringup                       : latest=0.20.10, local=0.20.9
+dummy_sensors                             : latest=0.20.10, local=0.20.9
+example_interfaces                        : latest=0.9.3, local=0.9.3
+examples_rclcpp_minimal_action_client     : latest=0.15.5, local=0.15.5
+examples_rclcpp_minimal_action_server     : latest=0.15.5, local=0.15.5
+examples_rclcpp_minimal_client            : latest=0.15.5, local=0.15.5
+examples_rclcpp_minimal_composition       : latest=0.15.5, local=0.15.5
+examples_rclcpp_minimal_publisher         : latest=0.15.5, local=0.15.5
+examples_rclcpp_minimal_service           : latest=0.15.5, local=0.15.5
+examples_rclcpp_minimal_subscriber        : latest=0.15.5, local=0.15.5
+examples_rclcpp_minimal_timer             : latest=0.15.5, local=0.15.5
+examples_rclcpp_multithreaded_executor    : latest=0.15.5, local=0.15.5
+examples_rclpy_executors                  : latest=0.15.5, local=0.15.5
+examples_rclpy_minimal_action_client      : latest=0.15.5, local=0.15.5
+examples_rclpy_minimal_action_server      : latest=0.15.5, local=0.15.5
+examples_rclpy_minimal_client             : latest=0.15.5, local=0.15.5
+examples_rclpy_minimal_publisher          : latest=0.15.5, local=0.15.5
+examples_rclpy_minimal_service            : latest=0.15.5, local=0.15.5
+examples_rclpy_minimal_subscriber         : latest=0.15.5, local=0.15.5
+image_geometry                            : latest=3.2.1, local=3.2.1
+image_tools                               : latest=0.20.10, local=0.20.9
+image_transport                           : latest=3.1.13, local=3.1.13
+interactive_markers                       : latest=2.3.2, local=2.3.2
+intra_process_demo                        : latest=0.20.10, local=0.20.9
+joy                                       : latest=3.3.0, local=3.3.0
+laser_geometry                            : latest=2.4.1, local=2.4.1
+libcurl_vendor                            : latest=3.1.3, local=3.1.3
+lifecycle                                 : latest=0.20.10, local=0.20.9
+logging_demo                              : latest=0.20.10, local=0.20.9
+map_msgs                                  : latest=2.1.0, local=2.1.0
+pcl_conversions                           : latest=2.4.5, local=2.4.5
+pcl_msgs                                  : latest=1.0.0, local=1.0.0
+pendulum_control                          : latest=0.20.10, local=0.20.9
+pendulum_msgs                             : latest=0.20.10, local=0.20.9
+python_qt_binding                         : latest=1.1.3, local=1.1.3
+qt_dotgraph                               : latest=2.2.5, local=2.2.5
+qt_gui                                    : latest=2.2.5, local=2.2.5
+qt_gui_cpp                                : latest=2.2.5, local=2.2.5
+qt_gui_py_common                          : latest=2.2.5, local=2.2.5
+quality_of_service_demo_cpp               : latest=0.20.10, local=0.20.9
+quality_of_service_demo_py                : latest=0.20.10, local=0.20.9
+resource_retriever                        : latest=3.1.3, local=3.1.3
+rqt_action                                : latest=2.0.1, local=2.0.1
+rqt_bag                                   : latest=1.1.6, local=1.1.6
+rqt_bag_plugins                           : latest=1.1.6, local=1.1.6
+rqt_common_plugins                        : latest=1.2.0, local=1.2.0
+rqt_console                               : latest=2.0.3, local=2.0.3
+rqt_graph                                 : latest=1.3.2, local=1.3.2
+rqt_gui                                   : latest=1.1.10, local=1.1.9
+rqt_gui_cpp                               : latest=1.1.10, local=1.1.9
+rqt_gui_py                                : latest=1.1.10, local=1.1.9
+rqt_image_view                            : latest=1.2.0, local=1.2.0
+rqt_msg                                   : latest=1.2.1, local=1.2.1
+rqt_plot                                  : latest=1.1.5, local=1.1.5
+rqt_publisher                             : latest=1.5.0, local=1.5.0
+rqt_py_common                             : latest=1.1.10, local=1.1.9
+rqt_py_console                            : latest=1.0.2, local=1.0.2
+rqt_reconfigure                           : latest=1.1.4, local=1.1.4
+rqt_service_caller                        : latest=1.0.5, local=1.0.5
+rqt_shell                                 : latest=1.0.2, local=1.0.2
+rqt_srv                                   : latest=1.0.3, local=1.0.3
+rqt_topic                                 : latest=1.5.1, local=1.5.1
+rttest                                    : latest=0.13.0, local=0.13.0
+rviz2                                     : latest=11.2.29, local=11.2.28
+rviz_assimp_vendor                        : latest=11.2.29, local=11.2.28
+rviz_common                               : latest=11.2.29, local=11.2.28
+rviz_default_plugins                      : latest=11.2.29, local=11.2.28
+rviz_ogre_vendor                          : latest=11.2.29, local=11.2.28
+rviz_rendering                            : latest=11.2.29, local=11.2.28
+sdl2_vendor                               : latest=3.3.0, local=3.3.0
+tango_icons_vendor                        : latest=0.1.1, local=0.1.1
+teleop_twist_joy                          : latest=2.4.8, local=2.4.8
+teleop_twist_keyboard                     : latest=2.4.1, local=2.4.1
+tlsf                                      : latest=0.7.0, local=0.7.0
+tlsf_cpp                                  : latest=0.13.0, local=0.13.0
+topic_monitor                             : latest=0.20.10, local=0.20.9
+turtlesim                                 : latest=1.4.3, local=1.4.3
+eigen3_cmake_module                       : latest=0.1.1, local=0.1.1
+geometry2                                 : latest=0.25.23, local=0.25.22
+kdl_parser                                : latest=2.6.4, local=2.6.4
+keyboard_handler                          : latest=0.0.5, local=0.0.5
+message_filters                           : latest=4.3.20, local=4.3.19
+orocos_kdl_vendor                         : latest=0.2.5, local=0.2.5
+pybind11_vendor                           : latest=2.4.2, local=2.4.2
+python_orocos_kdl_vendor                  : latest=0.2.5, local=0.2.5
+robot_state_publisher                     : latest=3.0.3, local=3.0.3
+ros2bag                                   : latest=0.15.17, local=0.15.16
+ros_base                                  : latest=0.10.0, local=0.10.0
+rosbag2                                   : latest=0.15.17, local=0.15.16
+rosbag2_compression                       : latest=0.15.17, local=0.15.16
+rosbag2_compression_zstd                  : latest=0.15.17, local=0.15.16
+rosbag2_cpp                               : latest=0.15.17, local=0.15.16
+rosbag2_interfaces                        : latest=0.15.17, local=0.15.16
+rosbag2_py                                : latest=0.15.17, local=0.15.16
+rosbag2_storage                           : latest=0.15.17, local=0.15.16
+rosbag2_storage_default_plugins           : latest=0.15.17, local=0.15.16
+rosbag2_transport                         : latest=0.15.17, local=0.15.16
+sensor_msgs_py                            : latest=4.9.2, local=4.9.2
+shared_queues_vendor                      : latest=0.15.17, local=0.15.16
+sqlite3_vendor                            : latest=0.15.17, local=0.15.16
+tf2                                       : latest=0.25.23, local=0.25.22
+tf2_bullet                                : latest=0.25.23, local=0.25.22
+tf2_eigen                                 : latest=0.25.23, local=0.25.22
+tf2_eigen_kdl                             : latest=0.25.23, local=0.25.22
+tf2_geometry_msgs                         : latest=0.25.23, local=0.25.22
+tf2_kdl                                   : latest=0.25.23, local=0.25.22
+tf2_msgs                                  : latest=0.25.23, local=0.25.22
+tf2_py                                    : latest=0.25.23, local=0.25.22
+tf2_ros                                   : latest=0.25.23, local=0.25.22
+tf2_ros_py                                : latest=0.25.23, local=0.25.22
+tf2_sensor_msgs                           : latest=0.25.23, local=0.25.22
+tf2_tools                                 : latest=0.25.23, local=0.25.22
+tinyxml_vendor                            : latest=0.8.3, local=0.8.3
+urdf                                      : latest=2.6.1, local=2.6.1
+urdf_parser_plugin                        : latest=2.6.1, local=2.6.1
+yaml_cpp_vendor                           : latest=8.0.2, local=8.0.2
+zstd_vendor                               : latest=0.15.17, local=0.15.16
+
+   PLATFORM INFORMATION
+system           : Linux
+platform info    : Linux-7.2.4-zen2-1.1-zen-x86_64-with-glibc2.35
+release          : 7.2.4-zen2-1.1-zen
+processor        : x86_64
+
+   QOS COMPATIBILITY LIST
+topic [type]            : /parameter_events [rcl_interfaces/msg/ParameterEvent]
+publisher node          : turtlesim
+subscriber node         : turtlesim
+compatibility status    : OK
+topic [type]            : /parameter_events [rcl_interfaces/msg/ParameterEvent]
+publisher node          : turtlesim
+subscriber node         : turtlesim
+compatibility status    : OK
+topic [type]            : /parameter_events [rcl_interfaces/msg/ParameterEvent]
+publisher node          : turtlesim
+subscriber node         : teleop_turtle
+compatibility status    : OK
+topic [type]            : /parameter_events [rcl_interfaces/msg/ParameterEvent]
+publisher node          : teleop_turtle
+subscriber node         : turtlesim
+compatibility status    : OK
+topic [type]            : /parameter_events [rcl_interfaces/msg/ParameterEvent]
+publisher node          : teleop_turtle
+subscriber node         : turtlesim
+compatibility status    : OK
+topic [type]            : /parameter_events [rcl_interfaces/msg/ParameterEvent]
+publisher node          : teleop_turtle
+subscriber node         : teleop_turtle
+compatibility status    : OK
+topic [type]            : /parameter_events [rcl_interfaces/msg/ParameterEvent]
+publisher node          : _ros2cli_daemon_16_f18ccab03a4d402ab0b7d7705ce0be24
+subscriber node         : turtlesim
+compatibility status    : OK
+topic [type]            : /parameter_events [rcl_interfaces/msg/ParameterEvent]
+publisher node          : _ros2cli_daemon_16_f18ccab03a4d402ab0b7d7705ce0be24
+subscriber node         : turtlesim
+compatibility status    : OK
+topic [type]            : /parameter_events [rcl_interfaces/msg/ParameterEvent]
+publisher node          : _ros2cli_daemon_16_f18ccab03a4d402ab0b7d7705ce0be24
+subscriber node         : teleop_turtle
+compatibility status    : OK
+topic [type]            : /turtle1/cmd_vel [geometry_msgs/msg/Twist]
+publisher node          : teleop_turtle
+subscriber node         : turtlesim
+compatibility status    : OK
+topic [type]            : /turtle1/rotate_absolute/_action/feedback [turtlesim/action/RotateAbsolute_FeedbackMessage]
+publisher node          : turtlesim
+subscriber node         : teleop_turtle
+compatibility status    : OK
+topic [type]            : /turtle1/rotate_absolute/_action/status [action_msgs/msg/GoalStatusArray]
+publisher node          : turtlesim
+subscriber node         : teleop_turtle
+compatibility status    : OK
+
+   RMW MIDDLEWARE
+middleware name    : rmw_fastrtps_cpp
+
+   ROS 2 INFORMATION
+distribution name      : humble
+distribution type      : ros2
+distribution status    : active
+release platforms      : {'rhel': ['8'], 'ubuntu': ['jammy']}
+
+   TOPIC LIST
+topic               : /turtle1/cmd_vel
+publisher count     : 1
+subscriber count    : 1
+topic               : /turtle1/color_sensor
+publisher count     : 1
+subscriber count    : 0
+topic               : /turtle1/pose
+publisher count     : 1
+subscriber count    : 0
+topic               : /turtle1/rotate_absolute/_action/feedback
+publisher count     : 1
+subscriber count    : 1
+topic               : /turtle1/rotate_absolute/_action/status
+publisher count     : 1
+subscriber count    : 1
