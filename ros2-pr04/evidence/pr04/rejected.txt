@@ -1,0 +1,11 @@
+$ ros2 param set /patrol publish_hz 0.0
+Setting parameter failed
+$ ros2 param get /patrol publish_hz
+Double value is: 10.0
+$ ros2 param set /patrol publish_hz -1.0
+Setting parameter failed
+$ ros2 param get /patrol publish_hz
+Double value is: 10.0
+$ timeout --signal=INT 8s ros2 topic hz /turtle1/cmd_vel | tail -2
+average rate: 10.002
+	min: 0.097s max: 0.102s std dev: 0.00117s window: 66

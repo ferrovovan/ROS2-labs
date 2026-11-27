@@ -1,0 +1,5 @@
+=== service /clear ===
+std_srvs.srv.Empty_Response()
+
+=== action list ===
+/turtle1/rotate_absolute [turtlesim/action/RotateAbsolute]

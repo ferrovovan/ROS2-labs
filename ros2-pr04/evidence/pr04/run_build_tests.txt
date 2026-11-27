@@ -1,0 +1,17 @@
+Starting >>> patrol
+Finished <<< patrol [4.36s]
+
+Summary: 1 package finished [4.83s]
+build_exit=0
+src/patrol/test/test_command_from_pose.py::test_valid_publish_hz_rejects_bad_values PASSED [ 62%]
+src/patrol/test/test_copyright.py::test_copyright SKIPPED (No copyri...) [ 75%]
+src/patrol/test/test_flake8.py::test_flake8 PASSED                       [ 87%]
+src/patrol/test/test_pep257.py::test_pep257 PASSED                       [100%]
+
+=============================== warnings summary ===============================
+test/test_flake8.py::test_flake8
+test/test_flake8.py::test_flake8
+  Warning: SelectableGroups dict interface is deprecated. Use select.
+
+-- Docs: https://docs.pytest.org/en/stable/warnings.html
+=================== 7 passed, 1 skipped, 2 warnings in 1.21s ===================

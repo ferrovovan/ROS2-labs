@@ -1,0 +1,22 @@
+=== nodes ===
+/patrol
+/turtlesim
+=== param list ===
+  linear_speed
+  publish_hz
+  turn_rate
+=== set 0.0 ===
+set_exit=0
+=== get ===
+Double value is: 10.0
+=== hz ~10 ===
+hz_exit=124
+average rate: 10.009
+average rate: 10.001
+=== set 5.0 ===
+Set parameter successful
+set_exit=0
+=== hz ~5 ===
+hz_exit=124
+average rate: 5.002
+average rate: 5.001

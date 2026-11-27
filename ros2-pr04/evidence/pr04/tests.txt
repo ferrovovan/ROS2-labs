@@ -1,0 +1,23 @@
+============================= test session starts ==============================
+platform linux -- Python 3.10.12, pytest-6.2.5, py-1.10.0, pluggy-0.13.0 -- /usr/bin/python3
+cachedir: .pytest_cache
+rootdir: /work/ros2-pr04/src/patrol
+plugins: ament-copyright-0.12.15, ament-flake8-0.12.15, ament-lint-0.12.15, ament-pep257-0.12.15, ament-xmllint-0.12.15, launch-testing-1.0.14, launch-testing-ros-0.19.14, colcon-core-0.21.1
+collecting ... collected 8 items
+
+src/patrol/test/test_command_from_pose.py::test_no_pose_yields_zero_command PASSED [ 12%]
+src/patrol/test/test_command_from_pose.py::test_normal_pose_yields_forward_command PASSED [ 25%]
+src/patrol/test/test_command_from_pose.py::test_parameters_shape_command PASSED [ 37%]
+src/patrol/test/test_command_from_pose.py::test_valid_publish_hz_accepts_in_range PASSED [ 50%]
+src/patrol/test/test_command_from_pose.py::test_valid_publish_hz_rejects_bad_values PASSED [ 62%]
+src/patrol/test/test_copyright.py::test_copyright SKIPPED (No copyri...) [ 75%]
+src/patrol/test/test_flake8.py::test_flake8 PASSED                       [ 87%]
+src/patrol/test/test_pep257.py::test_pep257 PASSED                       [100%]
+
+=============================== warnings summary ===============================
+test/test_flake8.py::test_flake8
+test/test_flake8.py::test_flake8
+  Warning: SelectableGroups dict interface is deprecated. Use select.
+
+-- Docs: https://docs.pytest.org/en/stable/warnings.html
+=================== 7 passed, 1 skipped, 2 warnings in 1.23s ===================

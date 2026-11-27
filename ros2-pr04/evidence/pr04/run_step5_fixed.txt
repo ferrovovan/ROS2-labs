@@ -1,0 +1,13 @@
+=== set 0.0 (failed, валидация жива) ===
+Setting parameter failed
+set_exit=0
+=== get 10.0 ===
+Double value is: 10.0
+=== hz ~10 ===
+hz_exit=124
+average rate: 9.984
+average rate: 10.000
+=== set 5.0 ===
+Set parameter successful
+=== hz ~5 ===
+average rate: 5.002

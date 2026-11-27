@@ -1,0 +1,4 @@
+=== set 0.0 (ожидаем успешный отказ) ===
+set_exit=124
+=== node list (ожидаем только turtlesim) ===
+/turtlesim

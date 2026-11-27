@@ -1,0 +1,5 @@
+$ ros2 param set /patrol publish_hz 0.0
+Node not found
+exit=1
+$ ros2 node list (после)
+/turtlesim

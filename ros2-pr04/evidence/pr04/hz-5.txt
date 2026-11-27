@@ -1,0 +1,15 @@
+WARNING: topic [/turtle1/cmd_vel] does not appear to be published yet
+average rate: 5.001
+	min: 0.198s max: 0.202s std dev: 0.00115s window: 7
+average rate: 5.001
+	min: 0.198s max: 0.202s std dev: 0.00126s window: 12
+average rate: 5.000
+	min: 0.198s max: 0.202s std dev: 0.00123s window: 17
+average rate: 5.000
+	min: 0.198s max: 0.202s std dev: 0.00112s window: 22
+average rate: 5.000
+	min: 0.198s max: 0.202s std dev: 0.00112s window: 28
+average rate: 5.000
+	min: 0.198s max: 0.202s std dev: 0.00109s window: 33
+average rate: 5.000
+	min: 0.197s max: 0.203s std dev: 0.00123s window: 38

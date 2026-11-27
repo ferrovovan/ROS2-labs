@@ -1,0 +1,18 @@
+[INFO] [1793952402.120480152] [patrol]: patrol started, publishing cmd_vel at 10.0 Hz
+[WARN] [1793952406.931123222] [patrol]: rejected publish_hz=0.0, keeping 10.0 Hz
+[WARN] [1793952427.087542499] [patrol]: rejected publish_hz=0.0, keeping 10.0 Hz
+[WARN] [1793952433.044066830] [patrol]: rejected publish_hz=-1.0, keeping 10.0 Hz
+[INFO] [1793952446.494615869] [patrol]: timer period set to 0.200 s
+Traceback (most recent call last):
+  File "/work/ros2-pr04/install/patrol/lib/patrol/patrol", line 33, in <module>
+    sys.exit(load_entry_point('patrol', 'console_scripts', 'patrol')())
+  File "/work/ros2-pr04/build/patrol/patrol/patrol.py", line 110, in main
+    rclpy.shutdown()
+  File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/__init__.py", line 130, in shutdown
+    _shutdown(context=context)
+  File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/utilities.py", line 58, in shutdown
+    return context.shutdown()
+  File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/context.py", line 102, in shutdown
+    self.__context.shutdown()
+rclpy._rclpy_pybind11.RCLError: failed to shutdown: rcl_shutdown already called on the given context, at ./src/rcl/init.c:241
+[ros2run]: Process exited with failure 1
