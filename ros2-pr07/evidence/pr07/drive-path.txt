@@ -1,0 +1,36 @@
+=== S0: gz odom position before ===
+  position {
+    x: -4.9443319176442926e-16
+    y: 9.2748459470136789e-41
+  }
+=== gz base pose before (dynamic_pose/info) ===
+=== drive_source 10s: speed=0.6 steering=0.2 ===
+--- /vehicle/gz_cmd_vel (ROS, adapter out) ---
+linear:
+  x: 0.6000000238418579
+  y: 0.0
+  z: 0.0
+angular:
+  x: 0.0
+  y: 0.0
+  z: 0.1520325349997548
+---
+--- /model/course_ackermann/cmd_vel (Gazebo side, via bridge) ---
+linear {
+  x: 0.60000002384185791
+}
+angular {
+  z: 0.1520325349997548
+}
+
+=== gz base pose after drive ===
+=== /vehicle/odom (normalized) after drive ===
+    position:
+      x: 3.0935110986554357
+      y: 1.1675355403628926
+      z: 0.0
+    orientation:
+=== tf2_echo odom base_link ===
+- Translation: [3.354, 1.449, 0.000]
+=== final zero command ===
+zero_exit=0

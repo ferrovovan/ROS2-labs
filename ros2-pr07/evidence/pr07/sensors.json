@@ -1,0 +1,79 @@
+{
+  "note": "Замеры живого прогона ПР07 (Humble + Gazebo Fortress, headless EGL/swrast без GPU). Заявленная частота — из SDF; измеренная — ros2 topic hz --window 20/30 ~10 с; измеренная примерно равна заявленной, делённой на RTF~0.7: физика и софт-рендер не успевают за реальным временем (sim delta 7 с за 10 с реальных), значит update_rate считается по sim-времени и на реальном наблюдателе частота ниже. После изменения update_rate лидара 10 -> 5 (шаг 2) измеренная частота scan упала с ~6.1 до ~2.2 Гц при RTF~0.45, что согласуется с удвоением периода по sim-времени.",
+  "source_model": ".course-kit/v1/models/course_ackermann (v1-w07)",
+  "clock": {
+    "topic": "/clock",
+    "type": "rosgraph_msgs/msg/Clock",
+    "gz_topic": "/clock",
+    "frame_id": "нет (время симуляции мира mcity_minimal)",
+    "time_source": "simulation",
+    "declared_hz": null,
+    "measured_hz": 360.0,
+    "rtf": "~0.45-0.70 (софт-рендер EGL/swrast, CPU-only)",
+    "clock_echo_once": {"sec": 69, "nanosec": 184000000}
+  },
+  "sensors": [
+    {
+      "topic": "/vehicle/camera/image_raw",
+      "gz_topic": "/vehicle/camera/image_raw",
+      "ros_type": "sensor_msgs/msg/Image",
+      "gz_type": "gz.msgs.Image",
+      "frame_id": "camera_link",
+      "time_source": "simulation",
+      "declared_hz": 20,
+      "measured_hz": 3.93,
+      "qos_publisher": "best effort, volatile, keep last (через qos_overrides; qos_profile в bridge.yaml Humble 0.244 не применяет)",
+      "bridge_direction": "GZ_TO_ROS"
+    },
+    {
+      "topic": "/vehicle/scan",
+      "gz_topic": "/vehicle/scan",
+      "ros_type": "sensor_msgs/msg/LaserScan",
+      "gz_type": "gz.msgs.LaserScan",
+      "frame_id": "lidar_link",
+      "time_source": "simulation",
+      "declared_hz": 5,
+      "declared_hz_original": 10,
+      "measured_hz": 2.23,
+      "measured_hz_before_param_change": 6.13,
+      "qos_publisher": "best effort, volatile, keep last",
+      "bridge_direction": "GZ_TO_ROS",
+      "param_change": "update_rate 10 -> 5 в models/course_ackermann/model.sdf (шаг 2 курса)"
+    },
+    {
+      "topic": "/vehicle/imu",
+      "gz_topic": "/vehicle/imu",
+      "ros_type": "sensor_msgs/msg/Imu",
+      "gz_type": "gz.msgs.IMU",
+      "frame_id": "imu_link",
+      "time_source": "simulation",
+      "declared_hz": 100,
+      "measured_hz": 40.4,
+      "qos_publisher": "best effort, volatile, keep last",
+      "bridge_direction": "GZ_TO_ROS"
+    },
+    {
+      "topic": "/vehicle/odom_gz -> /vehicle/odom",
+      "gz_topic": "/model/course_ackermann/odometry",
+      "ros_type": "nav_msgs/msg/Odometry",
+      "gz_type": "gz.msgs.Odometry",
+      "frame_id": "odom (было course_ackermann/odom)",
+      "child_frame_id": "base_link (было course_ackermann/base_link)",
+      "source_frames_verified": ["course_ackermann/odom", "course_ackermann/base_link"],
+      "time_source": "simulation",
+      "declared_hz": 50,
+      "measured_hz": 15.98,
+      "qos_publisher": "reliable, volatile, keep last",
+      "bridge_direction": "GZ_TO_ROS",
+      "adapter": "odom_adapter (нормализация ровно один раз, единственный владелец dynamic tf odom->base_link)"
+    }
+  ],
+  "tf": {
+    "dynamic": {"edge": "odom->base_link", "owner": "odom_adapter", "topic": "/tf"},
+    "static": {"owner": "robot_state_publisher (PR06)", "topic": "/tf_static", "qos": "RELIABLE + TRANSIENT_LOCAL", "publisher_count": 1}
+  },
+  "command_chain": {
+    "path": "/drive/safe (ackermann_msgs/AckermannDriveStamped) -> ackermann_gz_adapter (v=clamp(speed,0,1.2), w=v*tan(clamp(delta,-0.45,0.45))/0.8) -> /vehicle/gz_cmd_vel (geometry_msgs/Twist, reliable) -> ros_gz_bridge ROS_TO_GZ -> /model/course_ackermann/cmd_vel (gz.msgs.Twist) -> gz::sim::systems::AckermannSteering -> /vehicle/odom",
+    "evidence": "drive-path.txt: ROS linear.x=0.6000000238418579 angular.z=0.1520325349997548 == gz x: 0.60000002384185791 z: 0.1520325349997548; odom x: 0 -> 3.09"
+  }
+}

@@ -1,0 +1,10 @@
+=== nodes ===
+/ackermann_gz_adapter
+/odom_adapter
+/robot_state_publisher
+/ros_gz_bridge
+=== clock ===
+clock:
+  sec: 2
+=== hz scan ===
+average rate: 1.979

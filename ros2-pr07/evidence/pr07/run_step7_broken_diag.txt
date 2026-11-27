@@ -1,0 +1,11 @@
+=== ros info ===
+Publisher count: 1
+=== ros echo ===
+exit=124
+=== gz topic data ===
+header {
+  stamp {
+    sec: 3
+=== gz topic list ===
+/vehicle/imu
+25:  gz_topic_name: /vehilce/imu

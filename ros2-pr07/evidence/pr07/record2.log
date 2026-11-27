@@ -1,0 +1,18 @@
+stdin is not a terminal device. Keyboard handling disabled.[INFO] [1795795980.354363921] [rosbag2_recorder]: Press SPACE for pausing/resuming
+[INFO] [1795795980.359503490] [rosbag2_recorder]: Listening for topics...
+[INFO] [1795795980.359626474] [rosbag2_recorder]: Recording...
+[INFO] [1795795980.360022468] [rosbag2_recorder]: Event publisher thread: Starting
+[INFO] [1795795980.360164999] [rosbag2_recorder]: use_sim_time set, waiting for /clock before starting recording...
+[INFO] [1795795980.390485941] [rosbag2_recorder]: Sim time /clock found, starting recording.
+[INFO] [1795795980.399409930] [rosbag2_recorder]: Subscribed to topic '/clock'
+[INFO] [1795795980.414523427] [rosbag2_recorder]: Subscribed to topic '/tf'
+[INFO] [1795795980.425155487] [rosbag2_recorder]: Subscribed to topic '/vehicle/camera/image_raw'
+[INFO] [1795795980.427548079] [rosbag2_recorder]: Subscribed to topic '/tf_static'
+[INFO] [1795795980.435283427] [rosbag2_recorder]: Subscribed to topic '/vehicle/imu'
+[INFO] [1795795980.445468376] [rosbag2_recorder]: Subscribed to topic '/vehicle/odom'
+[INFO] [1795795980.453738972] [rosbag2_recorder]: Subscribed to topic '/vehicle/scan'
+[INFO] [1795795980.453812753] [rosbag2_recorder]: All requested topics are subscribed. Stopping discovery...
+[INFO] [1795796129.444521346] [rosbag2_cpp]: Writing remaining messages from cache to the bag. It may take a while
+[INFO] [1795796129.467438851] [rosbag2_recorder]: Event publisher thread: Exiting
+[INFO] [1795796129.469220382] [rosbag2_recorder]: Recording stopped
+record_exit=0

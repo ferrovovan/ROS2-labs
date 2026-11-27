@@ -1,0 +1,32 @@
+### Стадия СЛОМАТЬ: bridge-broken.yaml, gz_topic_name=/vehilce/imu (опечатка)
+=== 1) ros2 topic info -v /vehicle/imu — мост ОСТАЛСЯ ROS-издателем ===
+Type: sensor_msgs/msg/Imu
+Publisher count: 1
+Node name: ros_gz_bridge
+Node namespace: /
+  Reliability: BEST_EFFORT
+Subscription count: 0
+=== 2) ros2 topic echo /vehicle/imu --once — данных НЕТ (exit=124) ===
+exit=124
+=== 3) исходный Gazebo-топик ЖИВОЙ: gz topic -i /vehicle/imu ===
+Publishers [Address, Message Type]:
+  tcp://172.17.0.3:34499, ignition.msgs.IMU
+=== 4) и данные есть: gz topic -e -t /vehicle/imu -n 1 (фрагмент) ===
+header {
+  stamp {
+    sec: 7
+    nsec: 401000000
+  }
+  data {
+    key: "frame_id"
+    value: "imu_link"
+=== 5) в gz-графе топика /vehilce/imu нет ===
+0
+/vehicle/imu
+=== 6) scan при этом жив (заодно update_rate=5 в SDF) ===
+average rate: 2.231
+=== 7) имя источника в YAML (строка с дефектом) ===
+grep: src/course_simulation/config/bridge-broken.yaml: No such file or directory
+=== 7) имя источника в YAML (строка с дефектом) ===
+3:# (/vehilce/imu вместо /vehicle/imu). Мост при этом остаётся
+25:  gz_topic_name: /vehilce/imu

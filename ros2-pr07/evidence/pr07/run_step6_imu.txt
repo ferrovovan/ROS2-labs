@@ -1,0 +1,2 @@
+Publisher count: 1
+  Reliability: BEST_EFFORT

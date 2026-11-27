@@ -82,5 +82,21 @@
 - Как проверено: check_urdf, pytest 5 passed, tf2_echo 0.28/0/0.38 (и 0.56 в дефекте),
   exit=0/124 для transient_local/volatile; комплектность по манифесту PR06.
 
+## PR07
+
+- Использован ИИ: да (`ai_used: true`).
+- Модель и версия: qwen3.8-flash-next (CLI-агент DeepSeek Harness).
+- Затронутые компоненты: `ros2-pr07/src/course_simulation` (ackermann_gz_adapter,
+  odom_adapter, drive_source, simulation.launch.py, bridge.yaml/bridge-broken.yaml/
+  bridge-qos.yaml, тесты), `evidence/pr07/{headless,drive-path,defect-broken,
+  defect-fixed,sensor-rates,tests,bag-info}.txt, sensors.json, odom-adapter.md`,
+  GUIDE.md, README.md.
+- Характер помощи: пакет и адаптеры по контракту курса с нуля, headless EGL
+  подбором связки (swrast, без GPU), дефект опечатки gz-топика IMU и диагностика
+  по topic info/gz topic, замеры hz/QoS/RTF, mcap-запись с --use-sim-time.
+- Как проверено: pytest 15 passed (+5 из ПР06); ROS↔Gazebo значения команды
+  совпали побитово; exit=124/0 до/после дефекта; ros2 bag info: 44.4 с sim,
+  7 топиков ненулевые; комплектность по манифесту PR07.
+
 Полные чаты и личные промпты не прикладываются. Не включайте ключи, секреты,
 персональные данные и hidden tests.

@@ -1,0 +1,4 @@
+=== echo imu ===
+exit=0
+=== publisher ===
+Publisher count: 1

@@ -1,0 +1,27 @@
+### Стадия ДОКАЗАТЬ: тот же единственный мост, bridge.yaml (gz_topic_name=/vehicle/imu). Второй мост НЕ запускался.
+=== ros2 topic info -v /vehicle/imu ===
+Type: sensor_msgs/msg/Imu
+Publisher count: 1
+Node name: ros_gz_bridge
+Node namespace: /
+  Reliability: BEST_EFFORT
+Subscription count: 0
+=== ros2 topic echo /vehicle/imu --once — данные ЕСТЬ (exit=0) ===
+header:
+  stamp:
+    sec: 5
+    nanosec: 780000000
+  frame_id: imu_link
+orientation:
+exit=0
+=== сопоставление ROS- и gz-сообщений команды (после исправления) ===
+--- ROS /vehicle/gz_cmd_vel:
+  x: 0.4000000059604645
+  z: 0.0
+  x: 0.0
+  z: 0.05016733754283544
+--- Gazebo /model/course_ackermann/cmd_vel:
+  x: 0.40000000596046448
+  z: 0.050167337542835443
+=== IMU hz после исправления ===
+average rate: 40.454

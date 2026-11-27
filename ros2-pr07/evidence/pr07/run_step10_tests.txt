@@ -1,0 +1,4 @@
+15 passed in 0.82s
+5 passed in 0.41s
+PR07: на доработку
+- отсутствует /work/ros2-pr07/evidence/pr07/report.json

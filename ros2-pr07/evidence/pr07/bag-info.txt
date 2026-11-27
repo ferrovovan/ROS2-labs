@@ -1,0 +1,16 @@
+
+Files:             pr07-sensors_0.mcap
+Bag size:          432.3 MiB
+Storage id:        mcap
+Duration:          55.146000000s
+Start:             Jan  1 1970 00:00:03.854000000 (3.854000000)
+End:               Jan  1 1970 00:00:59.000000000 (59.000000000)
+Messages:          67049
+Topic information: Topic: /vehicle/odom | Type: nav_msgs/msg/Odometry | Count: 2749 | Serialization Format: cdr
+                   Topic: /vehicle/scan | Type: sensor_msgs/msg/LaserScan | Count: 275 | Serialization Format: cdr
+                   Topic: /vehicle/imu | Type: sensor_msgs/msg/Imu | Count: 5515 | Serialization Format: cdr
+                   Topic: /tf_static | Type: tf2_msgs/msg/TFMessage | Count: 1 | Serialization Format: cdr
+                   Topic: /vehicle/camera/image_raw | Type: sensor_msgs/msg/Image | Count: 643 | Serialization Format: cdr
+                   Topic: /tf | Type: tf2_msgs/msg/TFMessage | Count: 2752 | Serialization Format: cdr
+                   Topic: /clock | Type: rosgraph_msgs/msg/Clock | Count: 55114 | Serialization Format: cdr
+

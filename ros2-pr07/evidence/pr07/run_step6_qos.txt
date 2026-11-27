@@ -1,0 +1,8 @@
+=== hz scan window20 ===
+average rate: 1.502
+=== imu info ===
+Publisher count: 1
+  Durability: VOLATILE
+=== tf_static info ===
+Publisher count: 1
+  Durability: TRANSIENT_LOCAL

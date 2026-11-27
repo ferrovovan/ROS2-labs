@@ -1,0 +1,6 @@
+=== pytest course_simulation ===
+...............                                                          [100%]
+15 passed in 0.84s
+=== pytest course_description ===
+.....                                                                    [100%]
+5 passed in 0.42s

@@ -1,0 +1,25 @@
+# QoS-профиль sensor data для моста ros_gz (ПР07).
+# Humble 0.244 bridge НЕ применяет ключ qos_profile из bridge.yaml
+# (проверено ros2 topic info -v: оставалось RELIABLE). Применяем стандартный
+# механизм rclcpp qos_overrides — он меняет именно издатели моста.
+/ros_gz_bridge:
+  ros__parameters:
+    qos_overrides:
+      /vehicle/scan:
+        publisher:
+          reliability: best_effort
+          durability: volatile
+          history: keep_last
+          depth: 10
+      /vehicle/imu:
+        publisher:
+          reliability: best_effort
+          durability: volatile
+          history: keep_last
+          depth: 10
+      /vehicle/camera/image_raw:
+        publisher:
+          reliability: best_effort
+          durability: volatile
+          history: keep_last
+          depth: 10

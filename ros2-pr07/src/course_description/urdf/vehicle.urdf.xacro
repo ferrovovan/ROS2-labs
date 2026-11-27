@@ -1,0 +1,152 @@
+<?xml version="1.0"?>
+<!-- Ackermann course robot: parametrized URDF source (PR06).
+     Units: metres, kilograms, seconds; axes follow REP-103 (x forward, y left, z up).
+     Dimensions are taken from course kit models/course_ackermann/model.sdf. -->
+<robot xmlns:xacro="http://ros.org/wiki/xacro" name="course_ackermann">
+
+  <!-- Chassis (from SDF body box 1.05 x 0.52 x 0.24 at z=0.12) -->
+  <xacro:property name="body_length" value="1.05"/>
+  <xacro:property name="body_width" value="0.52"/>
+  <xacro:property name="body_height" value="0.22"/>
+  <xacro:property name="body_mass" value="12.0"/>
+  <xacro:property name="body_z" value="0.12"/>
+
+  <!-- Drivetrain (SDF AckermannSteering plugin parameters) -->
+  <xacro:property name="wheel_base" value="0.8"/>
+  <xacro:property name="track_half" value="0.31"/>
+  <xacro:property name="wheel_radius" value="0.12"/>
+  <xacro:property name="wheel_width" value="0.07"/>
+  <xacro:property name="wheel_mass" value="0.8"/>
+  <xacro:property name="knuckle_mass" value="0.2"/>
+  <xacro:property name="steering_limit" value="0.55"/>
+
+  <!-- Sensors share one platform offset (SDF camera/lidar/imu pose) -->
+  <xacro:property name="sensor_x" value="0.28"/>
+  <xacro:property name="sensor_y" value="0.0"/>
+  <xacro:property name="sensor_z" value="0.38"/>
+  <xacro:property name="sensor_mass" value="0.033333333"/>
+
+  <!-- Box inertia about its centre: m/12 * (a^2 + b^2) per axis pair. -->
+  <xacro:macro name="box_inertial" params="mass x y z">
+    <inertial>
+      <mass value="${mass}"/>
+      <inertia
+        ixx="${mass / 12.0 * (y * y + z * z)}" ixy="0.0" ixz="0.0"
+        iyy="${mass / 12.0 * (x * x + z * z)}" iyz="0.0"
+        izz="${mass / 12.0 * (x * x + y * y)}"/>
+    </inertial>
+  </xacro:macro>
+
+  <xacro:macro name="chassis">
+    <link name="base_link">
+      <xacro:box_inertial mass="${body_mass}" x="${body_length}" y="${body_width}" z="${body_height}"/>
+      <visual>
+        <origin xyz="0 0 ${body_z}" rpy="0 0 0"/>
+        <geometry><box size="${body_length} ${body_width} ${body_height}"/></geometry>
+      </visual>
+      <collision>
+        <origin xyz="0 0 ${body_z}" rpy="0 0 0"/>
+        <geometry><box size="${body_length} ${body_width} ${body_height}"/></geometry>
+      </collision>
+    </link>
+  </xacro:macro>
+
+  <!-- Wheel: cylinder, axis rotated to +y by roll 90 deg (REP-103). -->
+  <xacro:macro name="wheel" params="name x y">
+    <link name="${name}">
+      <inertial>
+        <mass value="${wheel_mass}"/>
+        <inertia
+          ixx="${wheel_mass * (3 * wheel_radius * wheel_radius + wheel_width * wheel_width) / 12.0}"
+          ixy="0.0" ixz="0.0"
+          iyy="${wheel_mass * (3 * wheel_radius * wheel_radius + wheel_width * wheel_width) / 12.0}"
+          iyz="0.0"
+          izz="${wheel_mass * wheel_radius * wheel_radius / 2.0}"/>
+      </inertial>
+      <visual>
+        <origin xyz="0 0 0" rpy="1.5707963 0 0"/>
+        <geometry><cylinder radius="${wheel_radius}" length="${wheel_width}"/></geometry>
+      </visual>
+      <collision>
+        <origin xyz="0 0 0" rpy="1.5707963 0 0"/>
+        <geometry><cylinder radius="${wheel_radius}" length="${wheel_width}"/></geometry>
+      </collision>
+    </link>
+    <joint name="${name}_joint" type="continuous">
+      <parent link="base_link"/>
+      <child link="${name}"/>
+      <origin xyz="${x} ${y} 0" rpy="0 0 0"/>
+      <axis xyz="0 1 0"/>
+    </joint>
+  </xacro:macro>
+
+  <!-- Fixed sensor platform link with a small box; all sensors mount on base_link. -->
+  <xacro:macro name="sensor_link" params="name size">
+    <link name="${name}">
+      <xacro:box_inertial mass="${sensor_mass}" x="${size}" y="${size}" z="${size}"/>
+      <visual>
+        <geometry><box size="${size} ${size} ${size}"/></geometry>
+      </visual>
+      <collision>
+        <geometry><box size="${size} ${size} ${size}"/></geometry>
+      </collision>
+    </link>
+    <joint name="${name}_joint" type="fixed">
+      <parent link="base_link"/>
+      <child link="${name}"/>
+      <origin xyz="${sensor_x} ${sensor_y} ${sensor_z}" rpy="0 0 0"/>
+    </joint>
+  </xacro:macro>
+
+  <xacro:chassis/>
+
+  <xacro:wheel name="rear_left_wheel" x="${-wheel_base / 2.0}" y="${track_half}"/>
+  <xacro:wheel name="rear_right_wheel" x="${-wheel_base / 2.0}" y="${-track_half}"/>
+
+  <!-- Front wheels mount on steering knuckles (revolute z, SDF limits). -->
+  <xacro:macro name="steered_wheel" params="side y">
+    <link name="front_${side}_knuckle">
+      <xacro:box_inertial mass="${knuckle_mass}" x="0.05" y="0.05" z="0.05"/>
+    </link>
+    <joint name="front_${side}_steering_joint" type="revolute">
+      <parent link="base_link"/>
+      <child link="front_${side}_knuckle"/>
+      <origin xyz="${wheel_base / 2.0} ${y} 0" rpy="0 0 0"/>
+      <axis xyz="0 0 1"/>
+      <limit lower="${-steering_limit}" upper="${steering_limit}" effort="25.0" velocity="2.0"/>
+    </joint>
+    <link name="front_${side}_wheel">
+      <inertial>
+        <mass value="${wheel_mass}"/>
+        <inertia
+          ixx="${wheel_mass * (3 * wheel_radius * wheel_radius + wheel_width * wheel_width) / 12.0}"
+          ixy="0.0" ixz="0.0"
+          iyy="${wheel_mass * (3 * wheel_radius * wheel_radius + wheel_width * wheel_width) / 12.0}"
+          iyz="0.0"
+          izz="${wheel_mass * wheel_radius * wheel_radius / 2.0}"/>
+      </inertial>
+      <visual>
+        <origin xyz="0 0 0" rpy="1.5707963 0 0"/>
+        <geometry><cylinder radius="${wheel_radius}" length="${wheel_width}"/></geometry>
+      </visual>
+      <collision>
+        <origin xyz="0 0 0" rpy="1.5707963 0 0"/>
+        <geometry><cylinder radius="${wheel_radius}" length="${wheel_width}"/></geometry>
+      </collision>
+    </link>
+    <joint name="front_${side}_wheel_joint" type="continuous">
+      <parent link="front_${side}_knuckle"/>
+      <child link="front_${side}_wheel"/>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <axis xyz="0 1 0"/>
+    </joint>
+  </xacro:macro>
+
+  <xacro:steered_wheel side="left" y="${track_half}"/>
+  <xacro:steered_wheel side="right" y="${-track_half}"/>
+
+  <xacro:sensor_link name="camera_link" size="0.05"/>
+  <xacro:sensor_link name="lidar_link" size="0.08"/>
+  <xacro:sensor_link name="imu_link" size="0.04"/>
+
+</robot>
