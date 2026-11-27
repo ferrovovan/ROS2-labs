@@ -1,0 +1,21 @@
+[INFO] [launch]: All log files can be found below /root/.ros/log/2026-11-27-16-20-28-186788-e7d0abcd9536-795
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [robot_state_publisher-1]: process started with pid [798]
+[robot_state_publisher-1] [WARN] [1795796428.473772629] [kdl_parser]: The root link base_link has an inertia specified in the URDF, but KDL does not support a root link with an inertia.  As a workaround, you can add an extra dummy link to your URDF.
+[robot_state_publisher-1] [INFO] [1795796428.473908689] [robot_state_publisher]: got segment base_link
+[robot_state_publisher-1] [INFO] [1795796428.474003509] [robot_state_publisher]: got segment camera_link
+[robot_state_publisher-1] [INFO] [1795796428.474016764] [robot_state_publisher]: got segment front_left_knuckle
+[robot_state_publisher-1] [INFO] [1795796428.474025351] [robot_state_publisher]: got segment front_left_wheel
+[robot_state_publisher-1] [INFO] [1795796428.474033677] [robot_state_publisher]: got segment front_right_knuckle
+[robot_state_publisher-1] [INFO] [1795796428.474042083] [robot_state_publisher]: got segment front_right_wheel
+[robot_state_publisher-1] [INFO] [1795796428.474050218] [robot_state_publisher]: got segment imu_link
+[robot_state_publisher-1] [INFO] [1795796428.474058274] [robot_state_publisher]: got segment lidar_link
+[robot_state_publisher-1] [INFO] [1795796428.474066399] [robot_state_publisher]: got segment rear_left_wheel
+[robot_state_publisher-1] [INFO] [1795796428.474073703] [robot_state_publisher]: got segment rear_right_wheel
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT) again, ignoring...
+[INFO] [robot_state_publisher-1]: sending signal 'SIGINT' to process[robot_state_publisher-1]
+[robot_state_publisher-1] [INFO] [1795796445.132800204] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[robot_state_publisher-1] [INFO] [1795796445.135844092] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[INFO] [robot_state_publisher-1]: process has finished cleanly [pid 798]

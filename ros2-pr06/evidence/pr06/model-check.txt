@@ -1,0 +1,19 @@
+# Итоговая структурная проверка после исправления
+$ xacro src/course_description/urdf/vehicle.urdf.xacro > /tmp/vehicle.urdf
+$ check_urdf /tmp/vehicle.urdf
+robot name is: course_ackermann
+---------- Successfully Parsed XML ---------------
+root Link: base_link has 7 child(ren)
+    child(1):  camera_link
+    child(2):  front_left_knuckle
+        child(1):  front_left_wheel
+    child(3):  front_right_knuckle
+        child(1):  front_right_wheel
+    child(4):  imu_link
+    child(5):  lidar_link
+    child(6):  rear_left_wheel
+    child(7):  rear_right_wheel
+
+# Дефектная итерация: check_urdf то же дерево ПРИНЯЛ (структурная проверка не доказывает геометрию),
+# но tf2_echo base_link lidar_link дал [0.560 0.000 0.760] вместо [0.280 0.000 0.380],
+# и test_sensor_parents_and_fixed_type упал (см. tf2-echo-broken.txt, test-broken.txt).

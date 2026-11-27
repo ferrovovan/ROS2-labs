@@ -1,0 +1,18 @@
+[INFO] [launch]: All log files can be found below /root/.ros/log/2026-11-06-08-26-40-949429-e7d0abcd9536-4163
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [robot_state_publisher-1]: process started with pid [4185]
+[robot_state_publisher-1] [WARN] [1793953601.514030453] [kdl_parser]: The root link base_link has an inertia specified in the URDF, but KDL does not support a root link with an inertia.  As a workaround, you can add an extra dummy link to your URDF.
+[robot_state_publisher-1] [INFO] [1793953601.515509939] [robot_state_publisher]: got segment base_link
+[robot_state_publisher-1] [INFO] [1793953601.515726816] [robot_state_publisher]: got segment camera_link
+[robot_state_publisher-1] [INFO] [1793953601.515739310] [robot_state_publisher]: got segment front_left_knuckle
+[robot_state_publisher-1] [INFO] [1793953601.515748488] [robot_state_publisher]: got segment front_left_wheel
+[robot_state_publisher-1] [INFO] [1793953601.515757816] [robot_state_publisher]: got segment front_right_knuckle
+[robot_state_publisher-1] [INFO] [1793953601.515766222] [robot_state_publisher]: got segment front_right_wheel
+[robot_state_publisher-1] [INFO] [1793953601.515775279] [robot_state_publisher]: got segment imu_link
+[robot_state_publisher-1] [INFO] [1793953601.515783836] [robot_state_publisher]: got segment lidar_link
+[robot_state_publisher-1] [INFO] [1793953601.515792843] [robot_state_publisher]: got segment rear_left_wheel
+[robot_state_publisher-1] [INFO] [1793953601.515801670] [robot_state_publisher]: got segment rear_right_wheel
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[INFO] [robot_state_publisher-1]: sending signal 'SIGINT' to process[robot_state_publisher-1]
+[robot_state_publisher-1] [INFO] [1793953871.138157618] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[INFO] [robot_state_publisher-1]: process has finished cleanly [pid 4185]

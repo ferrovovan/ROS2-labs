@@ -1,0 +1,2 @@
+FAILED src/course_description/test/test_urdf_structure.py::test_sensor_parents_and_fixed_type
+============================== 1 failed in 0.41s ===============================

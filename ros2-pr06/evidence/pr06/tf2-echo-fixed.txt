@@ -1,0 +1,2 @@
+At time 0.0
+- Translation: [0.280, 0.000, 0.380]

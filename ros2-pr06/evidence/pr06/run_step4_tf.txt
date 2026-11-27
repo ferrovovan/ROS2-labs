@@ -1,0 +1,7 @@
+=== node list ===
+/robot_state_publisher
+=== tf2_echo base_link lidar_link ===
+- Translation: [0.280, 0.000, 0.380]
+=== view_frames ===
+/tmp/frames.gv 687
+/tmp/frames.pdf 14520

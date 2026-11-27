@@ -1,0 +1,21 @@
+[INFO] [launch]: All log files can be found below /root/.ros/log/2026-11-27-16-18-16-612302-e7d0abcd9536-261
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [robot_state_publisher-1]: process started with pid [264]
+[robot_state_publisher-1] [WARN] [1795796296.932282954] [kdl_parser]: The root link base_link has an inertia specified in the URDF, but KDL does not support a root link with an inertia.  As a workaround, you can add an extra dummy link to your URDF.
+[robot_state_publisher-1] [INFO] [1795796296.932424373] [robot_state_publisher]: got segment base_link
+[robot_state_publisher-1] [INFO] [1795796296.932499657] [robot_state_publisher]: got segment camera_link
+[robot_state_publisher-1] [INFO] [1795796296.932510858] [robot_state_publisher]: got segment front_left_knuckle
+[robot_state_publisher-1] [INFO] [1795796296.932518743] [robot_state_publisher]: got segment front_left_wheel
+[robot_state_publisher-1] [INFO] [1795796296.932525346] [robot_state_publisher]: got segment front_right_knuckle
+[robot_state_publisher-1] [INFO] [1795796296.932531367] [robot_state_publisher]: got segment front_right_wheel
+[robot_state_publisher-1] [INFO] [1795796296.932537319] [robot_state_publisher]: got segment imu_link
+[robot_state_publisher-1] [INFO] [1795796296.932543560] [robot_state_publisher]: got segment lidar_link
+[robot_state_publisher-1] [INFO] [1795796296.932549361] [robot_state_publisher]: got segment rear_left_wheel
+[robot_state_publisher-1] [INFO] [1795796296.932555253] [robot_state_publisher]: got segment rear_right_wheel
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT) again, ignoring...
+[INFO] [robot_state_publisher-1]: sending signal 'SIGINT' to process[robot_state_publisher-1]
+[robot_state_publisher-1] [INFO] [1795796377.708760263] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[robot_state_publisher-1] [INFO] [1795796377.713211761] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[INFO] [robot_state_publisher-1]: process has finished cleanly [pid 264]
+launch_exit=0

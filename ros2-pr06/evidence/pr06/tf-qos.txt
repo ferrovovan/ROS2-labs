@@ -1,0 +1,110 @@
+## topic info /tf_static
+Type: tf2_msgs/msg/TFMessage
+
+Publisher count: 1
+
+Node name: robot_state_publisher
+Node namespace: /
+Topic type: tf2_msgs/msg/TFMessage
+Endpoint type: PUBLISHER
+GID: 01.0f.70.b7.59.10.62.64.00.00.00.00.00.00.13.03.00.00.00.00.00.00.00.00
+QoS profile:
+  Reliability: RELIABLE
+  History (Depth): UNKNOWN
+  Durability: TRANSIENT_LOCAL
+  Lifespan: Infinite
+  Deadline: Infinite
+  Liveliness: AUTOMATIC
+  Liveliness lease duration: Infinite
+
+Subscription count: 1
+
+Node name: transform_listener_impl_5588b1439310
+Node namespace: /
+Topic type: tf2_msgs/msg/TFMessage
+Endpoint type: SUBSCRIPTION
+GID: 01.0f.70.b7.5e.11.bc.32.00.00.00.00.00.00.15.04.00.00.00.00.00.00.00.00
+QoS profile:
+  Reliability: RELIABLE
+  History (Depth): UNKNOWN
+  Durability: TRANSIENT_LOCAL
+  Lifespan: Infinite
+  Deadline: Infinite
+  Liveliness: AUTOMATIC
+  Liveliness lease duration: Infinite
+
+## topic info /tf
+Publisher count: 1
+Node name: robot_state_publisher
+Node namespace: /
+  Reliability: RELIABLE
+  Durability: VOLATILE
+Subscription count: 1
+Node name: transform_listener_impl_5588b1439310
+Node namespace: /
+  Reliability: RELIABLE
+  Durability: VOLATILE
+## echo transient_local (поздний подписчик как издатель)
+transforms:
+- header:
+    stamp:
+      sec: 1793953601
+      nanosec: 527171129
+    frame_id: base_link
+  child_frame_id: camera_link
+  transform:
+    translation:
+      x: 0.28
+      y: 0.0
+      z: 0.38
+    rotation:
+      x: 0.0
+      y: 0.0
+      z: 0.0
+      w: 1.0
+- header:
+    stamp:
+      sec: 1793953601
+      nanosec: 527171129
+    frame_id: base_link
+  child_frame_id: imu_link
+  transform:
+    translation:
+      x: 0.28
+      y: 0.0
+      z: 0.38
+    rotation:
+      x: 0.0
+      y: 0.0
+      z: 0.0
+      w: 1.0
+- header:
+    stamp:
+      sec: 1793953601
+      nanosec: 527171129
+    frame_id: base_link
+  child_frame_id: lidar_link
+  transform:
+    translation:
+      x: 0.28
+      y: 0.0
+      z: 0.38
+    rotation:
+      x: 0.0
+      y: 0.0
+      z: 0.0
+      w: 1.0
+---
+exit=0
+## echo volatile (поздний подписчик с другим профилем)
+exit=124
+
+## Вывод (2-3 предложения)
+
+Издатель /tf_static (robot_state_publisher) использует RELIABLE + TRANSIENT_LOCAL:
+последний снимок фиксированных преобразований хранится у издателя, поэтому подписчик,
+подключившийся позже, сразу получает camera/lidar/imu (exit=0). Профиль VOLATILE такого
+права не даёт — позднее чтение не получает ничего и завершается по таймауту (exit=124).
+Это согласуется с природой данных: фиксированные связи публикуются один раз и не меняются,
+а /tf (RELIABLE + VOLATILE) несёт постоянно обновляемые подвижные преобразования, где
+старые значения бессмысленны и подписчику нужен только свежий поток.

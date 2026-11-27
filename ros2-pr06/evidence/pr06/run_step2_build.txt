@@ -1,0 +1,16 @@
+Starting >>> course_description
+Finished <<< course_description [1.86s]
+
+Summary: 1 package finished [2.18s]
+build_exit=0
+xacro_ok
+robot name is: course_ackermann
+---------- Successfully Parsed XML ---------------
+root Link: base_link has 7 child(ren)
+    child(1):  camera_link
+    child(2):  front_left_knuckle
+        child(1):  front_left_wheel
+    child(3):  front_right_knuckle
+        child(1):  front_right_wheel
+.....                                                                    [100%]
+5 passed in 0.11s

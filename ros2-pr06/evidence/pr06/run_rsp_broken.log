@@ -1,0 +1,15 @@
+[INFO] [launch]: All log files can be found below /root/.ros/log/2026-11-27-16-20-00-810801-e7d0abcd9536-640
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [robot_state_publisher-1]: process started with pid [643]
+[robot_state_publisher-1] [WARN] [1795796401.076460161] [kdl_parser]: The root link base_link has an inertia specified in the URDF, but KDL does not support a root link with an inertia.  As a workaround, you can add an extra dummy link to your URDF.
+[robot_state_publisher-1] [INFO] [1795796401.076590610] [robot_state_publisher]: got segment base_link
+[robot_state_publisher-1] [INFO] [1795796401.076677055] [robot_state_publisher]: got segment camera_link
+[robot_state_publisher-1] [INFO] [1795796401.076691522] [robot_state_publisher]: got segment front_left_knuckle
+[robot_state_publisher-1] [INFO] [1795796401.076700830] [robot_state_publisher]: got segment front_left_wheel
+[robot_state_publisher-1] [INFO] [1795796401.076710087] [robot_state_publisher]: got segment front_right_knuckle
+[robot_state_publisher-1] [INFO] [1795796401.076719135] [robot_state_publisher]: got segment front_right_wheel
+[robot_state_publisher-1] [INFO] [1795796401.076727982] [robot_state_publisher]: got segment imu_link
+[robot_state_publisher-1] [INFO] [1795796401.076737059] [robot_state_publisher]: got segment lidar_link
+[robot_state_publisher-1] [INFO] [1795796401.076745385] [robot_state_publisher]: got segment rear_left_wheel
+[robot_state_publisher-1] [INFO] [1795796401.076754452] [robot_state_publisher]: got segment rear_right_wheel
+This event loop is already running

@@ -1,0 +1,27 @@
+### xacro | check_urdf /dev/stdin (BROKEN lidar->camera) ###
+robot name is: course_ackermann
+---------- Successfully Parsed XML ---------------
+root Link: base_link has 6 child(ren)
+    child(1):  camera_link
+        child(1):  lidar_link
+    child(2):  front_left_knuckle
+        child(1):  front_left_wheel
+    child(3):  front_right_knuckle
+        child(1):  front_right_wheel
+    child(4):  imu_link
+    child(5):  rear_left_wheel
+    child(6):  rear_right_wheel
+check_exit=0
+### pytest (BROKEN) ###
+E           AssertionError: assert ('camera_link', 'fixed') == ('base_link', 'fixed')
+E             At index 0 diff: 'camera_link' != 'base_link'
+E             Full diff:
+E             - ('base_link', 'fixed')
+E             ?   ^ ^
+E             + ('camera_link', 'fixed')
+E             ?   ^ ^ ++
+
+src/course_description/test/test_urdf_structure.py:50: AssertionError
+=========================== short test summary info ============================
+FAILED src/course_description/test/test_urdf_structure.py::test_sensor_parents_and_fixed_type
+1 failed, 4 passed in 0.19s

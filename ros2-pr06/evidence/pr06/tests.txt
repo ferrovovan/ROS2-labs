@@ -1,0 +1,14 @@
+============================= test session starts ==============================
+platform linux -- Python 3.10.12, pytest-6.2.5, py-1.10.0, pluggy-0.13.0 -- /usr/bin/python3
+cachedir: .pytest_cache
+rootdir: /work/ros2-pr06/src/course_description
+plugins: ament-copyright-0.12.15, ament-flake8-0.12.15, ament-lint-0.12.15, ament-pep257-0.12.15, ament-xmllint-0.12.15, launch-testing-1.0.14, launch-testing-ros-0.19.14, colcon-core-0.21.1
+collecting ... collected 5 items
+
+src/course_description/test/test_urdf_structure.py::test_tree_is_connected_and_acyclic PASSED [ 20%]
+src/course_description/test/test_urdf_structure.py::test_sensor_parents_and_fixed_type PASSED [ 40%]
+src/course_description/test/test_urdf_structure.py::test_expected_transform_lidar PASSED [ 60%]
+src/course_description/test/test_urdf_structure.py::test_metric_sizes_are_plausible PASSED [ 80%]
+src/course_description/test/test_urdf_structure.py::test_inertia_is_physical PASSED [100%]
+
+============================== 5 passed in 0.27s ===============================

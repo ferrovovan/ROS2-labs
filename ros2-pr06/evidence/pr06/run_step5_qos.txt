@@ -1,0 +1,9 @@
+=== topic info /tf_static ===
+Publisher count: 1
+  Reliability: RELIABLE
+  Durability: TRANSIENT_LOCAL
+  Reliability: RELIABLE
+=== transient_local ===
+exit=0
+=== volatile ===
+exit=124

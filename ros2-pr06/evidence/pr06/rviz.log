@@ -1,0 +1,8 @@
+QStandardPaths: XDG_RUNTIME_DIR not set, defaulting to '/tmp/runtime-root'
+amdgpu: os_same_file_description couldn't determine if two DRM fds reference the same file description.
+If they do, bad things may happen!
+amdgpu: drmGetDevice2 failed.
+[INFO] [1793953821.486373896] [rviz2]: Stereo is NOT SUPPORTED
+[INFO] [1793953821.486612636] [rviz2]: OpenGl version: 4.6 (GLSL 4.6)
+[INFO] [1793953821.523114797] [rviz2]: Stereo is NOT SUPPORTED
+[INFO] [1793954899.795906235] [rclcpp]: signal_handler(SIGINT/SIGTERM)
