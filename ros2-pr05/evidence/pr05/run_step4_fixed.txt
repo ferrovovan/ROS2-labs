@@ -1,0 +1,6 @@
+=== echo best_effort ===
+x: 6.4381890296936035
+y: 5.806886672973633
+theta: 0.5664293766021729
+linear_velocity: 0.5
+exit=0

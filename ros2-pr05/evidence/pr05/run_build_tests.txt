@@ -1,0 +1,9 @@
+Starting >>> patrol
+Finished <<< patrol [1.83s]
+Starting >>> course_bringup
+Finished <<< course_bringup [1.64s]
+
+Summary: 2 packages finished [3.90s]
+build_exit=0
+!!!!!!!!!!!!!!!!!!! Interrupted: 5 errors during collection !!!!!!!!!!!!!!!!!!!!
+============================== 5 errors in 0.08s ===============================

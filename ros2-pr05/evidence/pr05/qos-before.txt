@@ -1,0 +1,5 @@
+$ ros2 topic list | grep sensor
+/robot_a/sensor_pose
+/turtle1/color_sensor
+$ timeout 3s ros2 topic echo /robot_a/sensor_pose --qos-reliability reliable --once
+exit=124

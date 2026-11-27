@@ -1,0 +1,4 @@
+=== nodes ===
+=== echo reliable ===
+[WARN] [1795795021.303534839] [_ros2cli_1556]: New publisher discovered on topic '/robot_a/sensor_pose', offering incompatible QoS. No messages will be received from it. Last incompatible policy: RELIABILITY
+exit=124

@@ -1,0 +1,6 @@
+=== reliable (ожидаем 124) ===
+[WARN] [1795795091.616886578] [_ros2cli_1784]: New publisher discovered on topic '/robot_a/sensor_pose', offering incompatible QoS. No messages will be received from it. Last incompatible policy: RELIABILITY
+exit=124
+=== best_effort (ожидаем 0) ===
+x: 7.044677257537842
+exit=0

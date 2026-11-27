@@ -1,0 +1,53 @@
+[INFO] [launch]: All log files can be found below /root/.ros/log/2026-11-06-08-14-52-823606-e7d0abcd9536-3347
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [pose_relay-1]: process started with pid [3368]
+[INFO] [pose_sink-2]: process started with pid [3370]
+[INFO] [patrol-3]: process started with pid [3372]
+[patrol-3] [INFO] [1793952893.700877075] [robot_a.patrol]: patrol started, publishing cmd_vel at 10.0 Hz
+[pose_sink-2] [INFO] [1793952893.703633565] [robot_a.pose_sink]: pose_sink subscribing with reliable
+[pose_sink-2] [WARN] [1793952893.711277083] [robot_a.pose_sink]: New publisher discovered on topic 'sensor_pose', offering incompatible QoS. No messages will be received from it. Last incompatible policy: RELIABILITY
+[pose_relay-1] [WARN] [1793952893.720617989] [robot_a.pose_relay]: New subscription discovered on topic 'sensor_pose', requesting incompatible QoS. No messages will be sent to it. Last incompatible policy: RELIABILITY
+[pose_relay-1] [WARN] [1793952915.083539701] [robot_a.pose_relay]: New subscription discovered on topic 'sensor_pose', requesting incompatible QoS. No messages will be sent to it. Last incompatible policy: RELIABILITY
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[INFO] [patrol-3]: sending signal 'SIGINT' to process[patrol-3]
+[INFO] [pose_sink-2]: sending signal 'SIGINT' to process[pose_sink-2]
+[INFO] [pose_relay-1]: sending signal 'SIGINT' to process[pose_relay-1]
+[patrol-3] Traceback (most recent call last):
+[patrol-3]   File "/work/ros2-pr05/install/patrol/lib/patrol/patrol", line 33, in <module>
+[patrol-3]     sys.exit(load_entry_point('patrol', 'console_scripts', 'patrol')())
+[patrol-3]   File "/work/ros2-pr05/build/patrol/patrol/patrol.py", line 110, in main
+[patrol-3]     rclpy.shutdown()
+[patrol-3]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/__init__.py", line 130, in shutdown
+[patrol-3]     _shutdown(context=context)
+[patrol-3]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/utilities.py", line 58, in shutdown
+[patrol-3]     return context.shutdown()
+[patrol-3]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/context.py", line 102, in shutdown
+[patrol-3]     self.__context.shutdown()
+[patrol-3] rclpy._rclpy_pybind11.RCLError: failed to shutdown: rcl_shutdown already called on the given context, at ./src/rcl/init.c:241
+[pose_sink-2] Traceback (most recent call last):
+[pose_sink-2]   File "/work/ros2-pr05/install/patrol/lib/patrol/pose_sink", line 33, in <module>
+[pose_sink-2]     sys.exit(load_entry_point('patrol', 'console_scripts', 'pose_sink')())
+[pose_sink-2]   File "/work/ros2-pr05/build/patrol/patrol/pose_sink.py", line 37, in main
+[pose_sink-2]     rclpy.shutdown()
+[pose_sink-2]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/__init__.py", line 130, in shutdown
+[pose_sink-2]     _shutdown(context=context)
+[pose_sink-2]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/utilities.py", line 58, in shutdown
+[pose_sink-2]     return context.shutdown()
+[pose_sink-2]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/context.py", line 102, in shutdown
+[pose_sink-2]     self.__context.shutdown()
+[pose_sink-2] rclpy._rclpy_pybind11.RCLError: failed to shutdown: rcl_shutdown already called on the given context, at ./src/rcl/init.c:241
+[pose_relay-1] Traceback (most recent call last):
+[pose_relay-1]   File "/work/ros2-pr05/install/patrol/lib/patrol/pose_relay", line 33, in <module>
+[pose_relay-1]     sys.exit(load_entry_point('patrol', 'console_scripts', 'pose_relay')())
+[pose_relay-1]   File "/work/ros2-pr05/build/patrol/patrol/pose_relay.py", line 55, in main
+[pose_relay-1]     rclpy.shutdown()
+[pose_relay-1]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/__init__.py", line 130, in shutdown
+[pose_relay-1]     _shutdown(context=context)
+[pose_relay-1]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/utilities.py", line 58, in shutdown
+[pose_relay-1]     return context.shutdown()
+[pose_relay-1]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/context.py", line 102, in shutdown
+[pose_relay-1]     self.__context.shutdown()
+[pose_relay-1] rclpy._rclpy_pybind11.RCLError: failed to shutdown: rcl_shutdown already called on the given context, at ./src/rcl/init.c:241
+[ERROR] [patrol-3]: process has died [pid 3372, exit code 1, cmd '/work/ros2-pr05/install/patrol/lib/patrol/patrol --ros-args -r __node:=patrol -r __ns:=/robot_a -r cmd_vel:=/turtle1/cmd_vel'].
+[ERROR] [pose_relay-1]: process has died [pid 3368, exit code 1, cmd '/work/ros2-pr05/install/patrol/lib/patrol/pose_relay --ros-args -r __node:=pose_relay -r __ns:=/robot_a'].
+[ERROR] [pose_sink-2]: process has died [pid 3370, exit code 1, cmd '/work/ros2-pr05/install/patrol/lib/patrol/pose_sink --ros-args -r __node:=pose_sink -r __ns:=/robot_a --params-file /tmp/launch_params_j_zh7zyt'].

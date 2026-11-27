@@ -1,0 +1,10 @@
+
+Files:             pr05-bag_0.mcap
+Bag size:          85.2 KiB
+Storage id:        mcap
+Duration:          19.072588967s
+Start:             Nov 27 2026 15:57:35.107241894 (1795795055.107241894)
+End:               Nov 27 2026 15:57:54.179830861 (1795795074.179830861)
+Messages:          1193
+Topic information: Topic: /robot_a/sensor_pose | Type: turtlesim/msg/Pose | Count: 1193 | Serialization Format: cdr
+

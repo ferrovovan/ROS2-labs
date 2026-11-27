@@ -1,0 +1,9 @@
+stdin is not a terminal device. Keyboard handling disabled.[INFO] [1793953007.299427825] [rosbag2_player]: Set rate to 1
+[INFO] [1793953007.299738131] [rosbag2_player]: Overriding QoS profile for topic /robot_a/sensor_pose
+[INFO] [1793953007.310172167] [rosbag2_player]: Adding keyboard callbacks.
+[INFO] [1793953007.310326814] [rosbag2_player]: Press SPACE for Pause/Resume
+[INFO] [1793953007.310353615] [rosbag2_player]: Press CURSOR_RIGHT for Play Next Message
+[INFO] [1793953007.310375998] [rosbag2_player]: Press CURSOR_UP for Increase Rate 10%
+[INFO] [1793953007.310399012] [rosbag2_player]: Press CURSOR_DOWN for Decrease Rate 10%
+[WARN] [1793953011.653014763] [rosbag2_player]: New subscription discovered on topic '/robot_a/sensor_pose', requesting incompatible QoS. No messages will be sent to it. Last incompatible policy: RELIABILITY_QOS_POLICY
+[INFO] [1793953016.076073012] [rclcpp]: signal_handler(SIGINT/SIGTERM)

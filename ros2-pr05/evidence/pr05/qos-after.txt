@@ -1,0 +1,37 @@
+$ ros2 node list --no-daemon --spin-time 3
+/robot_a/patrol
+/robot_a/pose_relay
+/robot_a/pose_sink
+/turtlesim
+$ timeout 3s ros2 topic echo /robot_a/sensor_pose --qos-reliability best_effort --once
+x: 4.156935214996338
+y: 8.140454292297363
+theta: -2.1646971702575684
+linear_velocity: 0.5
+angular_velocity: 0.30000001192092896
+---
+exit=0
+
+$ ros2 bag info evidence/pr05/bag
+
+Files:             bag_0.mcap
+Bag size:          74.3 KiB
+Storage id:        mcap
+Duration:          16.558399354s
+Start:             Nov  6 2026 08:16:13.031605552 (1793952973.031605552)
+End:               Nov  6 2026 08:16:29.590004906 (1793952989.590004906)
+Messages:          1036
+Topic information: Topic: /robot_a/sensor_pose | Type: turtlesim/msg/Pose | Count: 1036 | Serialization Format: cdr
+
+
+# Повтор записи (ros2 bag play с --qos-profile-overrides-path):
+$ timeout 3s ros2 topic echo /robot_a/sensor_pose --qos-reliability reliable --once  # на повторе
+exit=124
+$ timeout 3s ros2 topic echo /robot_a/sensor_pose --qos-reliability best_effort --once  # на повторе
+x: 3.9138433933258057
+y: 6.8478569984436035
+theta: -1.3534823656082153
+linear_velocity: 0.5
+angular_velocity: 0.30000001192092896
+---
+exit=0
