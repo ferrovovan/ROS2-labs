@@ -1,0 +1,40 @@
+name: Состав сдачи — проверка всех ПР
+
+on: [push, pull_request]
+
+jobs:
+  check-submission:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      COURSE_KIT_URL: https://ros.lms.ci.nsu.ru/downloads/robotics-course-kit-v1-w07-9b7fdd5424d3.tar.gz
+      COURSE_KIT_SHA256: 9b7fdd5424d3d97e47d51dbe23064934585e62135dc2902844dd679529bda929
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Скачать зафиксированный комплект курса
+        shell: bash
+        run: |
+          # Архив держим вне состава сдачи (mktemp, а не $RUNNER_TEMP —
+          # последний есть только в GitHub Actions, у GitVerse не документирован).
+          kit_archive=$(mktemp)
+          trap 'rm -f -- "$kit_archive"' EXIT
+          curl -fsSLo "$kit_archive" "$COURSE_KIT_URL"
+          printf '%s  %s\n' "$COURSE_KIT_SHA256" "$kit_archive" | sha256sum -c -
+          mkdir -p .course-kit
+          tar -xzf "$kit_archive" -C .course-kit
+
+      - name: Проверить все папки ros2-prNN по манифестам курса
+        shell: bash
+        run: python3 tools/check_submission.py
+
+      - name: Синтаксис скриптов окон и утилит
+        shell: bash
+        run: |
+          # ros2-pr01 в этом репозитории — gitlink (сдача в отдельном репо),
+          # поэтому его файлов здесь может не быть.
+          for f in ros2-pr0*/term.sh ros2-pr0*/send.sh; do
+            [ -f "$f" ] && sh -n "$f" && echo "sh -n: $f"
+          done
+          python3 -m py_compile tools/check_submission.py
