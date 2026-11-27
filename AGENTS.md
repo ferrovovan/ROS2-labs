@@ -12,12 +12,39 @@ https://ros.lms.ci.nsu.ru/course
 Остальные практики по той же схеме: `https://ros.lms.ci.nsu.ru/practices/prNN`
 (pr02…pr07), страницы существуют.
 
+## GUIDE.md — только для людей (важно)
+
+- `ros2-prNN/GUIDE.md` — человеческий документ: каждую команду из блока можно
+  тупо скопировать и вставить в названное окно, без подстановок и «эквивалентов».
+  Агентские приёмы (docker exec вместо окон, логовые редиректы, таймауты-зонды)
+  сюда НЕ переносить — они в этом файле (AGENTS.md).
+- Агент, выполняя практику, идёт по GUIDE.md как по спецификации, но команды
+  выполняет своими обходными путями (см. «Приём выполнения ПР»). Найденный
+  подводный камень — в отчёт практики и сюда; GUIDE правится только чтобы
+  оставаться копируемым человеком.
+
 ## Среда и Docker
 
 - Хост: Arch Linux + Hyprland (Wayland), DISPLAY=:0; X11-окна контейнеров видны на хосте.
 - Сессия агента может унаследовать неверный `DOCKER_HOST=unix:///run/user/1000/docker.sock`.
   Использовать системный сокет: `export DOCKER_HOST=unix:///run/docker.sock`.
-  Демон поднимается человеком: `sudo systemctl start docker` (sudo без пароля недоступен).
+- **Человеческие команды запуска (агенту не доступны — просить человека):**
+  - демон Docker: `sudo systemctl start docker` (sudo в сессии агента заблокирован
+    «no new privileges», сокетов docker до старта демона нет);
+  - разрешение X11: `xhost +local:` (и `-local:` на уборке) — песочница агента
+    монтирует tmpfs на /tmp, сокета `/tmp/.X11-unix` в ней нет,
+    «unable to open display :0» гарантирован, approval-эскалация отключена.
+  Обход для остального: как только демон поднят и xhost выполнен человеком,
+  агент сам делает `docker start`, все exec-сессии и GUI-ноды.
+- Контейнеры практик (`pr01-humble`, `pr02-humble`, …) уже созданы; агенту
+  достаточно `docker start <c>`. Перед решением «контейнера нет» (со слов
+  пользователя или из-за таймаута) — `docker ps -a` + `docker inspect`: монтирования
+  и ENV существующего контейнера часто точно соответствуют `docker run` гайда.
+- Файлы из контейнера — root: после работы `chown -R 1000:1000` по затронутым
+  каталогам `/work` (evidence, build, install, log).
+- Ожидание в командах агента: foreground-`sleep` в песочнице хоста запрещён;
+  короткие циклы ожидания выполнять внутри `docker exec bash -c` (usleep/`sleep`
+  в контейнере легальны) или `wait_agent`/background-задачи.
 - Образ: `osrf/ros:humble-desktop-full` (digest `sha256:1db1e4e9…e8178c`).
   Ноды практик живут в контейнерах `pr01-humble` (сеть-дефолт, /work=ros2-pr01) и
   `pr02-humble` (/work=корень репозитория, используется для ПР02–ПР06).
@@ -30,7 +57,8 @@ https://ros.lms.ci.nsu.ru/course
   путем install/setup.bash и заголовком `PR0n <буква>`); запускать
   `setsid <путь>/term.sh X </dev/null >/dev/null 2>&1 &` — иначе окно умрёт вместе с сессией.
 - Окна alacritty подключаются через `docker exec -it <container> bash`, внутри
-  `source /opt/ros/humble/setup.bash` (+ `source install/setup.bash` своего workspace),
+  `source /opt/ros/humble/setup.bash` (+ `source install/setup.bash` своего workspace —
+  с 2026-11-27 term.sh делает это условно и печатает подсказку, если workspace не собран),
   `export ROS_DOMAIN_ID=16`.
 - Автоматически печатать в эти окна НЕЛЬЗЯ: alacritty — Wayland-окно, XTEST (xdotool)
   в него не пишет; `hyprctl dispatch` в Hyprland 0.56 требует Lua-синтаксис

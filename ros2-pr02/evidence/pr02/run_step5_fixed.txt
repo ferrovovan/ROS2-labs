@@ -1,0 +1,7 @@
+=== /turtle1/cmd_vel ===
+Publisher count: 1
+Subscription count: 1
+=== pose #1 ===
+x: 4.038631439208984
+=== pose #2 ===
+x: 5.235223770141602

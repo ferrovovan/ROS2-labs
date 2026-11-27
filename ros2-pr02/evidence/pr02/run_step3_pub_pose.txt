@@ -1,0 +1,13 @@
+=== B: pub once /turtle1/cmd_vel ===
+publisher: beginning loop
+publishing #1: geometry_msgs.msg.Twist(linear=geometry_msgs.msg.Vector3(x=1.0, y=0.0, z=0.0), angular=geometry_msgs.msg.Vector3(x=0.0, y=0.0, z=0.5))
+
+pub_exit=0
+=== C: pose after ===
+x: 6.509308815002441
+y: 5.796990871429443
+theta: 0.5040000081062317
+linear_velocity: 0.0
+angular_velocity: 0.0
+---
+exit=0

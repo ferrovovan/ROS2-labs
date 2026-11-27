@@ -1,0 +1,14 @@
+=== /cmd_vel ===
+Publisher count: 1
+Node name: _ros2cli_391
+Node namespace: /
+Subscription count: 0
+=== /turtle1/cmd_vel ===
+Publisher count: 0
+Subscription count: 1
+Node name: _NODE_NAME_UNKNOWN_
+Node namespace: _NODE_NAMESPACE_UNKNOWN_
+=== pose #1 ===
+x: 6.509308815002441
+=== pose #2 ===
+x: 6.509308815002441
