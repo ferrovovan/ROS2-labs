@@ -1,0 +1,2 @@
+PR08 localization.json: схема, метрики и SHA-256 карты корректны
+exit=0

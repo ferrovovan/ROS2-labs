@@ -1,0 +1,2 @@
+[INFO] [1795803917.089252202] [measure_localization]: t0 = 5.478
+[INFO] [1795803946.948879255] [measure_localization]: measurement done: {'t0': 5.478, 'clock_last': 35.378, 'tf_queries_total': 200, 'tf_queries_successful': 200, 'tf_availability': 1.0, 'amcl_pose_window_samples': 49, 'amcl_pose_total': 70, 'median_xy_covariance_m2': 0.0516836049381426}

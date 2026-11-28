@@ -1,0 +1,7 @@
+# colcon test localization_case, 2026-11-27, контейнер pr08-humble (ROS_DOMAIN_ID=15)
+
+Summary: 14 tests, 0 errors, 0 failures, 0 skipped
+
+# команды:
+colcon build --symlink-install
+colcon test --packages-select localization_case && colcon test-result --verbose

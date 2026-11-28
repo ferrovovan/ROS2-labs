@@ -1,0 +1,10 @@
+{
+  "t0": 5.689,
+  "clock_last": 35.589,
+  "tf_queries_total": 200,
+  "tf_queries_successful": 200,
+  "tf_availability": 1.0,
+  "amcl_pose_window_samples": 52,
+  "amcl_pose_total": 72,
+  "median_xy_covariance_m2": 0.05779911112273275
+}

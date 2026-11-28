@@ -1,0 +1,3 @@
+[amcl-2] [ERROR] [1795804239.732641159] [amcl]: Couldn't transform from lidar_link to chassis, even though the message notifier is in use: ("chassis" passed to lookupTransform argument target_frame does not exist. )
+[amcl-2] [ERROR] [1795804241.734792215] [amcl]: Couldn't transform from lidar_link to chassis, even though the message notifier is in use: ("chassis" passed to lookupTransform argument target_frame does not exist. )
+[amcl-2] [ERROR] [1795804243.734546708] [amcl]: Couldn't transform from lidar_link to chassis, even though the message notifier is in use: ("chassis" passed to lookupTransform argument target_frame does not exist. )

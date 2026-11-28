@@ -1,0 +1,121 @@
+[INFO] [launch]: All log files can be found below /root/.ros/log/2026-11-28-02-09-50-085660-1e77aa6c4c9d-686
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [map_server-1]: process started with pid [691]
+[INFO] [amcl-2]: process started with pid [693]
+[INFO] [lifecycle_manager-3]: process started with pid [695]
+[amcl-2] [INFO] [1795831790.241604564] [amcl]: 
+[amcl-2] 	amcl lifecycle node launched. 
+[amcl-2] 	Waiting on external lifecycle transitions to activate
+[amcl-2] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[amcl-2] [INFO] [1795831790.243513967] [amcl]: Creating
+[lifecycle_manager-3] [INFO] [1795831790.251384740] [lifecycle_manager_localization]: Creating
+[lifecycle_manager-3] [INFO] [1795831790.259324754] [lifecycle_manager_localization]: [34m[1mCreating and initializing lifecycle service clients[0m[0m
+[map_server-1] [INFO] [1795831790.305343749] [map_server]: 
+[map_server-1] 	map_server lifecycle node launched. 
+[map_server-1] 	Waiting on external lifecycle transitions to activate
+[map_server-1] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[map_server-1] [INFO] [1795831790.306322716] [map_server]: Creating
+[lifecycle_manager-3] [INFO] [1795831790.314378548] [lifecycle_manager_localization]: [34m[1mStarting managed nodes bringup...[0m[0m
+[lifecycle_manager-3] [INFO] [1795831790.314470111] [lifecycle_manager_localization]: [34m[1mConfiguring map_server[0m[0m
+[map_server-1] [INFO] [1795831790.453868836] [map_server]: Configuring
+[map_server-1] [INFO] [1795831790.453953526] [map_io]: Loading yaml file: /work/ros2-pr08/evidence/pr08/map.yaml
+[map_server-1] [INFO] [1795831790.454264794] [map_io]: resolution: 0.25
+[map_server-1] [INFO] [1795831790.454276195] [map_io]: origin[0]: -2.5
+[map_server-1] [INFO] [1795831790.454281495] [map_io]: origin[1]: -3
+[map_server-1] [INFO] [1795831790.454286475] [map_io]: origin[2]: 0
+[map_server-1] [INFO] [1795831790.454291674] [map_io]: free_thresh: 0.25
+[map_server-1] [INFO] [1795831790.454296774] [map_io]: occupied_thresh: 0.65
+[map_server-1] [INFO] [1795831790.454302284] [map_io]: mode: trinary
+[map_server-1] [INFO] [1795831790.454307965] [map_io]: negate: 0
+[map_server-1] [INFO] [1795831790.454566162] [map_io]: Loading image_file: /work/ros2-pr08/evidence/pr08/map.pgm
+[map_server-1] [INFO] [1795831790.454980755] [map_io]: Read map /work/ros2-pr08/evidence/pr08/map.pgm: 52 X 24 map @ 0.25 m/cell
+[lifecycle_manager-3] [INFO] [1795831790.460342674] [lifecycle_manager_localization]: [34m[1mConfiguring amcl[0m[0m
+[amcl-2] [INFO] [1795831790.460611621] [amcl]: Configuring
+[amcl-2] [INFO] [1795831790.460710618] [amcl]: initTransforms
+[amcl-2] [INFO] [1795831790.471956971] [amcl]: initPubSub
+[amcl-2] [INFO] [1795831790.480970551] [amcl]: Subscribed to map topic.
+[lifecycle_manager-3] [INFO] [1795831790.485970517] [lifecycle_manager_localization]: [34m[1mActivating map_server[0m[0m
+[map_server-1] [INFO] [1795831790.486554930] [map_server]: Activating
+[map_server-1] [INFO] [1795831790.486760608] [map_server]: Creating bond (map_server) to lifecycle manager.
+[amcl-2] [INFO] [1795831790.487479254] [amcl]: Received a 52 X 24 map @ 0.250 m/pix
+[lifecycle_manager-3] [INFO] [1795831790.593283271] [lifecycle_manager_localization]: Server map_server connected with bond.
+[lifecycle_manager-3] [INFO] [1795831790.593364104] [lifecycle_manager_localization]: [34m[1mActivating amcl[0m[0m
+[amcl-2] [INFO] [1795831790.593823671] [amcl]: Activating
+[amcl-2] [INFO] [1795831790.593882742] [amcl]: initialPoseReceived
+[amcl-2] [INFO] [1795831790.593993782] [amcl]: Setting pose (5.579000): 0.000 0.000 0.000
+[amcl-2] [INFO] [1795831790.594768794] [amcl]: Creating bond (amcl) to lifecycle manager.
+[amcl-2] [INFO] [1795831790.663156502] [amcl]: createLaserObject
+[lifecycle_manager-3] [INFO] [1795831790.702015524] [lifecycle_manager_localization]: Server amcl connected with bond.
+[lifecycle_manager-3] [INFO] [1795831790.702072832] [lifecycle_manager_localization]: [34m[1mManaged nodes are active[0m[0m
+[lifecycle_manager-3] [INFO] [1795831790.702091458] [lifecycle_manager_localization]: [34m[1mCreating bond timer...[0m[0m
+[amcl-2] [ERROR] [1795831792.662421589] [amcl]: Couldn't transform from lidar_link to chassis, even though the message notifier is in use: ("chassis" passed to lookupTransform argument target_frame does not exist. )
+[amcl-2] [INFO] [1795831792.662622488] [amcl]: createLaserObject
+[amcl-2] [ERROR] [1795831794.671128608] [amcl]: Couldn't transform from lidar_link to chassis, even though the message notifier is in use: ("chassis" passed to lookupTransform argument target_frame does not exist. )
+[amcl-2] [INFO] [1795831794.671327553] [amcl]: createLaserObject
+[amcl-2] [ERROR] [1795831796.671499606] [amcl]: Couldn't transform from lidar_link to chassis, even though the message notifier is in use: ("chassis" passed to lookupTransform argument target_frame does not exist. )
+[amcl-2] [INFO] [1795831796.671694995] [amcl]: createLaserObject
+[amcl-2] [ERROR] [1795831798.678988469] [amcl]: Couldn't transform from lidar_link to chassis, even though the message notifier is in use: ("chassis" passed to lookupTransform argument target_frame does not exist. )
+[amcl-2] [INFO] [1795831798.679237920] [amcl]: createLaserObject
+[amcl-2] [ERROR] [1795831800.684615681] [amcl]: Couldn't transform from lidar_link to chassis, even though the message notifier is in use: ("chassis" passed to lookupTransform argument target_frame does not exist. )
+[amcl-2] [INFO] [1795831800.684845514] [amcl]: createLaserObject
+[amcl-2] [ERROR] [1795831802.682365566] [amcl]: Couldn't transform from lidar_link to chassis, even though the message notifier is in use: ("chassis" passed to lookupTransform argument target_frame does not exist. )
+[amcl-2] [INFO] [1795831802.682681653] [amcl]: createLaserObject
+[amcl-2] [ERROR] [1795831804.691493527] [amcl]: Couldn't transform from lidar_link to chassis, even though the message notifier is in use: ("chassis" passed to lookupTransform argument target_frame does not exist. )
+[amcl-2] [INFO] [1795831804.691689076] [amcl]: createLaserObject
+[amcl-2] [ERROR] [1795831806.692242734] [amcl]: Couldn't transform from lidar_link to chassis, even though the message notifier is in use: ("chassis" passed to lookupTransform argument target_frame does not exist. )
+[amcl-2] [INFO] [1795831806.692399200] [amcl]: createLaserObject
+[amcl-2] [ERROR] [1795831808.700653413] [amcl]: Couldn't transform from lidar_link to chassis, even though the message notifier is in use: ("chassis" passed to lookupTransform argument target_frame does not exist. )
+[amcl-2] [INFO] [1795831808.700783809] [amcl]: createLaserObject
+[amcl-2] [ERROR] [1795831810.709679733] [amcl]: Couldn't transform from lidar_link to chassis, even though the message notifier is in use: ("chassis" passed to lookupTransform argument target_frame does not exist. )
+[amcl-2] [INFO] [1795831810.709931398] [amcl]: createLaserObject
+[amcl-2] [ERROR] [1795831812.710336947] [amcl]: Couldn't transform from lidar_link to chassis, even though the message notifier is in use: ("chassis" passed to lookupTransform argument target_frame does not exist. )
+[amcl-2] [INFO] [1795831812.712242885] [amcl]: createLaserObject
+[amcl-2] [ERROR] [1795831814.721091941] [amcl]: Couldn't transform from lidar_link to chassis, even though the message notifier is in use: ("chassis" passed to lookupTransform argument target_frame does not exist. )
+[amcl-2] [INFO] [1795831814.721232887] [amcl]: createLaserObject
+[amcl-2] [ERROR] [1795831816.723111364] [amcl]: Couldn't transform from lidar_link to chassis, even though the message notifier is in use: ("chassis" passed to lookupTransform argument target_frame does not exist. )
+[amcl-2] [INFO] [1795831816.723304148] [amcl]: createLaserObject
+[amcl-2] [ERROR] [1795831818.728994360] [amcl]: Couldn't transform from lidar_link to chassis, even though the message notifier is in use: ("chassis" passed to lookupTransform argument target_frame does not exist. )
+[amcl-2] [INFO] [1795831818.729225847] [amcl]: createLaserObject
+[amcl-2] [ERROR] [1795831820.734904455] [amcl]: Couldn't transform from lidar_link to chassis, even though the message notifier is in use: ("chassis" passed to lookupTransform argument target_frame does not exist. )
+[amcl-2] [INFO] [1795831820.735101858] [amcl]: createLaserObject
+[amcl-2] [ERROR] [1795831822.737268205] [amcl]: Couldn't transform from lidar_link to chassis, even though the message notifier is in use: ("chassis" passed to lookupTransform argument target_frame does not exist. )
+[amcl-2] [INFO] [1795831822.737454346] [amcl]: createLaserObject
+[amcl-2] [ERROR] [1795831824.746391884] [amcl]: Couldn't transform from lidar_link to chassis, even though the message notifier is in use: ("chassis" passed to lookupTransform argument target_frame does not exist. )
+[amcl-2] [INFO] [1795831824.746635614] [amcl]: createLaserObject
+[amcl-2] [ERROR] [1795831826.748203126] [amcl]: Couldn't transform from lidar_link to chassis, even though the message notifier is in use: ("chassis" passed to lookupTransform argument target_frame does not exist. )
+[amcl-2] [INFO] [1795831826.748340005] [amcl]: createLaserObject
+[amcl-2] [ERROR] [1795831828.751453784] [amcl]: Couldn't transform from lidar_link to chassis, even though the message notifier is in use: ("chassis" passed to lookupTransform argument target_frame does not exist. )
+[amcl-2] [INFO] [1795831828.751682045] [amcl]: createLaserObject
+[amcl-2] [ERROR] [1795831830.758463455] [amcl]: Couldn't transform from lidar_link to chassis, even though the message notifier is in use: ("chassis" passed to lookupTransform argument target_frame does not exist. )
+[amcl-2] [INFO] [1795831830.758668983] [amcl]: createLaserObject
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[INFO] [lifecycle_manager-3]: sending signal 'SIGINT' to process[lifecycle_manager-3]
+[INFO] [amcl-2]: sending signal 'SIGINT' to process[amcl-2]
+[INFO] [map_server-1]: sending signal 'SIGINT' to process[map_server-1]
+[lifecycle_manager-3] [INFO] [1795831842.469147370] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[lifecycle_manager-3] [INFO] [1795831842.469271664] [lifecycle_manager_localization]: Running Nav2 LifecycleManager rcl preshutdown (lifecycle_manager_localization)
+[lifecycle_manager-3] [INFO] [1795831842.469339082] [lifecycle_manager_localization]: [34m[1mTerminating bond timer...[0m[0m
+[amcl-2] [INFO] [1795831842.470843843] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[amcl-2] [INFO] [1795831842.470976493] [amcl]: Running Nav2 LifecycleNode rcl preshutdown (amcl)
+[amcl-2] [INFO] [1795831842.471116147] [amcl]: Deactivating
+[amcl-2] [INFO] [1795831842.471147877] [amcl]: Destroying bond (amcl) to lifecycle manager.
+[map_server-1] [INFO] [1795831842.472054489] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[map_server-1] [INFO] [1795831842.472270436] [map_server]: Running Nav2 LifecycleNode rcl preshutdown (map_server)
+[map_server-1] [INFO] [1795831842.472375695] [map_server]: Deactivating
+[map_server-1] [INFO] [1795831842.472403377] [map_server]: Destroying bond (map_server) to lifecycle manager.
+[map_server-1] [INFO] [1795831842.482763768] [map_server]: Cleaning up
+[map_server-1] [INFO] [1795831842.482846394] [map_server]: Destroying bond (map_server) to lifecycle manager.
+[amcl-2] [INFO] [1795831842.483228806] [amcl]: Cleaning up
+[map_server-1] [INFO] [1795831842.487201116] [map_server]: Destroying
+[lifecycle_manager-3] [INFO] [1795831842.498560543] [lifecycle_manager_localization]: Destroying lifecycle_manager_localization
+[INFO] [lifecycle_manager-3]: process has finished cleanly [pid 695]
+[INFO] [map_server-1]: process has finished cleanly [pid 691]
+[ERROR] [amcl-2]: process[amcl-2] failed to terminate '5' seconds after receiving 'SIGINT', escalating to 'SIGTERM'
+[INFO] [amcl-2]: sending signal 'SIGTERM' to process[amcl-2]
+[amcl-2] [WARN] [1795831851.040125795] [rcl_lifecycle]: No transition matching 1 found for current state cleaningup
+[amcl-2] [WARN] [1795831851.040155972] [rcl_lifecycle]: No transition matching 1 found for current state cleaningup
+[amcl-2] [ERROR] [1795831851.040170590] [amcl]: Unable to start transition 1 from current state cleaningup: Transition is not registered., at ./src/rcl_lifecycle.c:355
+[ERROR] [amcl-2]: process[amcl-2] failed to terminate '10.0' seconds after receiving 'SIGTERM', escalating to 'SIGKILL'
+[INFO] [amcl-2]: sending signal 'SIGKILL' to process[amcl-2]
+[ERROR] [amcl-2]: process has died [pid 693, exit code -9, cmd '/opt/ros/humble/lib/nav2_amcl/amcl --ros-args -r __node:=amcl --params-file /work/ros2-pr08/src/localization_case/config/amcl-defect.yaml --params-file /tmp/launch_params_27ij3i3n --params-file /tmp/launch_params_e084ps1g -r odom:=/vehicle/odom'].
+A_EXIT=0

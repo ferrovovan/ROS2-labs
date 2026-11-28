@@ -1,0 +1,7 @@
+[INFO] [1795831733.182543598] [measure_localization]: t0 = 5.689
+[INFO] [1795831762.394196564] [measure_localization]: measurement done: {'t0': 5.689, 'clock_last': 35.589, 'tf_queries_total': 200, 'tf_queries_successful': 200, 'tf_availability': 1.0, 'amcl_pose_window_samples': 52, 'amcl_pose_total': 72, 'median_xy_covariance_m2': 0.05779911112273275}
+essage
+[INFO] [1795831732.743101773] [rosbag2_player]: Press CURSOR_UP for Increase Rate 10%
+[INFO] [1795831732.743118174] [rosbag2_player]: Press CURSOR_DOWN for Decrease Rate 10%
+B_EXIT=0
+PLAY_EXIT=0

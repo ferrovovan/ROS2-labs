@@ -1,0 +1,4 @@
+
+Summary: 3 packages finished [5.37s]
+=== colcon test ===
+Summary: 14 tests, 0 errors, 0 failures, 0 skipped
