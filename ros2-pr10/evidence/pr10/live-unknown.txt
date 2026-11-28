@@ -1,0 +1,7 @@
+== echo unknown (scene-stale, now=2.0) ==
+status: 1
+status_reason: stale_input
+traffic_light: 255
+lane_offset_m: 0.0
+confidence: 0.0
+echo-exit=0

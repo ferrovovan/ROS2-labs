@@ -1,0 +1,51 @@
+== interface show ==
+# SceneDescription v1: perception observation, never an actuator command.
+std_msgs/Header header
+	builtin_interfaces/Time stamp
+		int32 sec
+		uint32 nanosec
+	string frame_id
+uint8 version
+
+Traceback (most recent call last):
+  File "/opt/ros/humble/bin/ros2", line 33, in <module>
+    sys.exit(load_entry_point('ros2cli==0.18.19', 'console_scripts', 'ros2')())
+  File "/opt/ros/humble/lib/python3.10/site-packages/ros2cli/cli.py", line 91, in main
+    rc = extension.main(parser=parser, args=args)
+  File "/opt/ros/humble/lib/python3.10/site-packages/ros2interface/command/interface.py", line 35, in main
+    return extension.main(args=args)
+  File "/opt/ros/humble/lib/python3.10/site-packages/ros2interface/verb/show.py", line 201, in main
+    _show_interface(
+  File "/opt/ros/humble/lib/python3.10/site-packages/ros2interface/verb/show.py", line 150, in _show_interface
+    _print_interface_line(
+  File "/opt/ros/humble/lib/python3.10/site-packages/ros2interface/verb/show.py", line 137, in _print_interface_line
+    print(f'{indent_string}{text}')
+BrokenPipeError: [Errno 32] Broken pipe
+Exception ignored in: <_io.TextIOWrapper name='<stdout>' mode='w' encoding='utf-8'>
+BrokenPipeError: [Errno 32] Broken pipe
+== topic info ==
+Type: robotics_course_interfaces/msg/SceneDescription
+Publisher count: 1
+Subscription count: 0
+== echo --once ==
+header:
+  stamp:
+    sec: 0
+    nanosec: 0
+  frame_id: base_link
+version: 1
+status: 0
+status_reason: ''
+traffic_light: 3
+direction_sign: 3
+lane_offset_m: 0.03999999910593033
+has_stop_line: true
+stop_line_distance_m: 2.4000000953674316
+has_turn: true
+turn_distance_m: 4.199999809265137
+has_obstacle: false
+obstacle_distance_m: 0.0
+confidence: 0.9100000262260437
+source: mock
+---
+echo-exit=0

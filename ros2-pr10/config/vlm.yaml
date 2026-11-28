@@ -1,0 +1,11 @@
+scene_adapter:
+  ros__parameters:
+    mode: mock
+    fixture_path: fixtures/vlm/scene-clear.json
+    cache_dir: .cache/vlm
+    prompt_path: data/prompt.txt
+    model_id: qwen3.8-27b
+    generation_config: config/generation.json
+    abstain_threshold: 0.5
+    max_age_s: 0.25
+    schema_path: contracts/scene-description-v1.schema.json

@@ -1,0 +1,5 @@
+=== node ===
+[INFO] [1795833424.997936122] [scene_adapter]: scene valid reason='' source=mock
+=== echo valid ===
+=== echo unknown ===
+[INFO] [1795833437.107667952] [scene_adapter]: scene unknown reason='stale_input' source=mock

@@ -1,0 +1,6 @@
+ДЕФЕКТ: ключ без prompt_sha256/model_id/generation_config
+  старый ответ: 8e4322300d6993bbbba98d845a2d1fc365498fbfe53290e0e594c446d54bdaf7
+  после смены prompt/model/config: 8e4322300d6993bbbba98d845a2d1fc365498fbfe53290e0e594c446d54bdaf7
+  коллизия: True -> evaluator вернёт СТАРУЮ сцену (cache hit вместо переспроса)
+ПОЛНЫЙ ключ из 5 компонентов (image, prompt, model, config, schema_version):
+  старый != новый: True

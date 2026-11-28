@@ -1,0 +1,10 @@
+== python3 -m jsonschema: 4 fixtures против контракта ==
+--- scene-clear.json
+схема: OK
+--- scene-low-confidence.json
+схема: OK
+--- scene-stale.json
+схема: OK
+--- scene-extra-command.json
+схема: FAIL — Additional properties are not allowed ('drive' was unexpected)
+== вывод: low-confidence и stale СХЕМУ проходят — их отвергает политика abstain (порог/возраст), extra-command — схема (доп. поле drive) ==

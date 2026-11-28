@@ -1,0 +1,4 @@
+status: 0
+status_reason: ''
+traffic_light: 3
+confidence: 0.9100000262260437
