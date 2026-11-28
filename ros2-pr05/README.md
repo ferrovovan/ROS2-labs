@@ -1,7 +1,7 @@
 # ПР05. Launch с аргументами, namespace, QoS best_effort/reliable и запись MCAP
 
 Workspace — `ros2-pr05/` (`src/patrol` из ПР04 + `pose_relay`/`pose_sink` +
-`src/course_bringup`), контейнер `pr02-humble`, домен 16. В образе нужен
+`src/course_bringup`), контейнер `pr02-humble`, домен 12. В образе нужен
 `ros-humble-rosbag2-storage-mcap`. Команды повторения — [GUIDE.md](GUIDE.md).
 Прогнано заново 20.11.2026: полный цикл зелёный (bag 715 сообщений за 11 с,
 replay с overrides подтверждён).

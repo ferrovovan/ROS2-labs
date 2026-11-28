@@ -15,11 +15,11 @@
 | 4 | ПР04 | **Параметризуем движение** — параметры ноды, валидация и пересоздание таймера, отказ на неверном значении | https://ros.lms.ci.nsu.ru/practices/pr04 | ✅ `ros2-pr04/` |
 | 5 | ПР05 | **Одна команда запуска и replay** — общий launch c namespace, QoS best_effort для ретрансляции позы, запись и воспроизведение mcap-bag | https://ros.lms.ci.nsu.ru/practices/pr05 | ✅ `ros2-pr05/` |
 | 6 | ПР06 | **Модель робота и дерево tf** — URDF/xacro-модель, `robot_state_publisher`, дерево tf и QoS `/tf_static` | https://ros.lms.ci.nsu.ru/practices/pr06 | ✅ `ros2-pr06/` |
-| 7 | ПР07 | **Gazebo и поток сенсоров** — симуляция, мост ros_gz, данные сенсоров в топики | https://ros.lms.ci.nsu.ru/practices/pr07 | ⏳ не начата |
-| 8 | ПР08 | **Локализация и Nav2** — карта, amcl-подобная локализация, навигация | https://ros.lms.ci.nsu.ru/practices/pr08 | — |
-| 9 | ПР09 | **Проверка восприятия** — от изображения к измерению | https://ros.lms.ci.nsu.ru/practices/pr09 | — |
-| 10 | ПР10 | **Адаптер VLM и начало AutoRace: полоса и PID** — описание сцены моделью + PID-контур | https://ros.lms.ci.nsu.ru/practices/pr10 | — |
-| 11 | ПР11 | **Табличное Q-learning** — обучение с подкреплением на таблице | https://ros.lms.ci.nsu.ru/practices/pr11 | — |
+| 7 | ПР07 | **Gazebo и поток сенсоров** — симуляция, мост ros_gz, данные сенсоров в топики | https://ros.lms.ci.nsu.ru/practices/pr07 | ✅ `ros2-pr07/` |
+| 8 | ПР08 | **Локализация и Nav2** — карта, amcl-подобная локализация, навигация | https://ros.lms.ci.nsu.ru/practices/pr08 | ✅ `ros2-pr08/` |
+| 9 | ПР09 | **Проверка восприятия** — от изображения к измерению | https://ros.lms.ci.nsu.ru/practices/pr09 | ✅ `ros2-pr09/` |
+| 10 | ПР10 | **Адаптер VLM и начало AutoRace: полоса и PID** — описание сцены моделью + PID-контур | https://ros.lms.ci.nsu.ru/practices/pr10 | ✅ `ros2-pr10/` (адаптер; проектная ступень PID — в командном репо) |
+| 11 | ПР11 | **Табличное Q-learning** — обучение с подкреплением на таблице | https://ros.lms.ci.nsu.ru/practices/pr11 | ✅ `ros2-pr11/` |
 | 12 | ПР12 | **CarRacing-v2 и рейтинг Hugging Face** — RL на бенчмарке, публикация результата | https://ros.lms.ci.nsu.ru/practices/pr12 | — |
 
 ## Лекции, к которым привязаны практики

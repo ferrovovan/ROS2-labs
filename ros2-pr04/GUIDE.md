@@ -52,7 +52,7 @@ cd ~/NSU/ROS2-course
 
 Три окна — по одному командой. Скрипт тот же, что в ПР02 (тот же контейнер);
 внутри окна уже выполнены `source /opt/ros/humble/setup.bash`,
-`export ROS_DOMAIN_ID=16`, `cd /work/ros2-pr02` и условный `source
+`export ROS_DOMAIN_ID=12`, `cd /work/ros2-pr02` и условный `source
 install/setup.bash` от ПР02:
 
 ```bash
@@ -84,7 +84,7 @@ docker exec -it pr02-humble bash
 
 ```bash
 source /opt/ros/humble/setup.bash
-export ROS_DOMAIN_ID=16
+export ROS_DOMAIN_ID=12
 cd /work/ros2-pr04
 source install/setup.bash
 ```

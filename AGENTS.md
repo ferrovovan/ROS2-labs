@@ -60,8 +60,16 @@ https://ros.lms.ci.nsu.ru/course
   короткие циклы ожидания выполнять внутри `docker exec bash -c` (usleep/`sleep`
   в контейнере легальны) или `wait_agent`/background-задачи.
 - Образ: `osrf/ros:humble-desktop-full` (digest `sha256:1db1e4e9…e8178c`).
-  Ноды практик живут в контейнерах `pr01-humble` (сеть-дефолт, /work=ros2-pr01) и
-  `pr02-humble` (/work=корень репозитория, используется для ПР02–ПР06).
+  Ноды практик живут в контейнерах `pr01-humble` (сеть-дефолт, /work=ros2-pr01),
+  `pr02-humble` (/work=корень репозитория, ПР02–ПР06), `pr07-humble`
+  (/work=ros2-pr07, +ros-gz/ackermann-msgs/mcap) и `pr08-humble`
+  (/work=корень репозитория, -w ros2-pr08, +nav2-amcl/map-server/lifecycle-manager,
+  домен 15; Gazebo не нужен — вход это bag) и `pr09-humble`
+  (/work=корень репозитория, -w ros2-pr09, +ros-humble-vision-msgs/diagnostic-msgs,
+  домен 18; без GUI и Gazebo) и `pr10-humble`
+  (/work=корень репозитория, -w ros2-pr10, +python3-jsonschema, домен 19;
+  offline, без GUI и Gazebo). ПР11 — вообще без ROS/Docker: чистый python3
+  хоста (unittest + train.py), запуск из ros2-pr11/ с PYTHONPATH kit rl_intro.
 - Файлы, созданные из контейнера, принадлежат root — после команд в контейнере выполнять
   `docker exec <c> chown -R 1000:1000 /work/<dir>`, иначе edit/write с хоста отказывает.
 
@@ -73,7 +81,36 @@ https://ros.lms.ci.nsu.ru/course
 - Окна alacritty подключаются через `docker exec -it <container> bash`, внутри
   `source /opt/ros/humble/setup.bash` (+ `source install/setup.bash` своего workspace —
   с 2026-11-27 term.sh делает это условно и печатает подсказку, если workspace не собран),
-  `export ROS_DOMAIN_ID=16`.
+  `export ROS_DOMAIN_ID=<домен практики>` (см. «Изоляция лаб по доменам»).
+- **Независимость лабораторий (главное правило): запуск контейнера любой лабы
+  не должен нарушать остальную работу — включая сеть.** Старт/стоп/прогоны
+  одной лабы не должны влиять на граф, файлы и GUI остальных. Обязанности:
+  1. Свой DDS-домен на лабу (см. «Изоляция лаб по доменам») — по умолчанию все
+     контейнеры на общей docker bridge и discovery сети смешивает графи;
+     проверено (2026-11-27): ноды доменов 12/13/14 друг друга не видят.
+     Полная сетевая изоляция по методу ПР01 (отдельные docker-сети) — по задаче.
+  2. Свои контейнер и workspace: не `docker stop`/не `pkill` чужого, `ros2 daemon
+     stop` и chown — только внутри своего контейнера и по своим путям.
+  3. Общие ресурсы хоста не трогать: X11 (xhost влияет на всех) — лабы headless
+     где возможно; порты/GPU делятся — при конфликте искать в первую очередь
+     чужой процесс (`docker exec <c> ps -ef`).
+  4. Перед прогоном `ros2 node list` домена лабы пуст; после — граф лабы свёрнут
+     SIGINT'ом до нуля.
+- **Изоляция лаб по доменам (с 2026-11-27, каждая лаба запускается отдельно):**
+  ПР01 — 16/17 (лаба про сами домены, не трогаем); ПР02–ПР05 — 12 (общее ядро:
+  один контейнер pr02-humble, turtlesim из ПР02 нужен ПР03–05, поэтому они группа);
+  ПР06 — 13; ПР07 — 14; ПР08 — 15; ПР09 — 18; ПР10 — 19; ПР11 — без DDS. Домен задан в GUIDE/README и
+  term.sh каждой папки (pr06 живёт в контейнере pr02-humble, pr07 — в
+  pr07-humble, pr08 — в pr08-humble, pr09 — в pr09-humble, pr10 — в
+  pr10-humble, pr11 вне ROS).
+  Исторические evidence pr02–pr06 записаны на домене 16 — не переписывать.
+  GUI-нодам агента без X (xhost выключен/вырос) — `QT_QPA_PLATFORM=offscreen`
+  (turtlesim без него падает «could not connect to display», 2026-11-27).
+- Gazebo-транспорт — ВТОРАЯ общая «сеть» помимо DDS: у gz-серверов общий
+  partition по умолчанию (GZ_PARTITION=localhost), topics `/model/...` видны
+  всем gz-клиентам хоста. ПР07 экспортирует `GZ_PARTITION=pr07` (GUIDE разд. 1,
+  term.sh); сервер и `ign topic` обязаны быть в одном partition, иначе пустой
+  вывод вместо данных. Каждой новой gz-лабе — свой partition.
 - Автоматически печатать в эти окна НЕЛЬЗЯ: alacritty — Wayland-окно, XTEST (xdotool)
   в него не пишет; `hyprctl dispatch` в Hyprland 0.56 требует Lua-синтаксис
   (`"focuswindow", "address:0x…"`), перебор вариантов — трата времени.
@@ -103,7 +140,7 @@ https://ros.lms.ci.nsu.ru/course
 
 ## Приём выполнения ПР (сложившийся)
 
-- Каждый «терминал» = `docker exec -w /work/<prNN>-* -e ROS_DOMAIN_ID=16 <container> bash -c
+- Каждый «терминал» = `docker exec -w /work/<prNN>-* -e ROS_DOMAIN_ID=<домен лабы> <container> bash -c
   "source /opt/ros/humble/setup.bash; source install/setup.bash; <cmd>"`; фоновое —
   `docker exec -d` с перенаправлением в evidence-лог.
 - Таймауты везде: `timeout 5s ros2 topic echo ...; echo exit=$?` — коды 0/124 это evidence.
@@ -114,6 +151,9 @@ https://ros.lms.ci.nsu.ru/course
 - Остановку нод делать только SIGINT: `pkill -9` оставляет «зомби»-участников в
   discovery DDS (дубли нод в `ros2 node list`, фантомные Publisher count).
   После SIGINT ждать ~3-5 с и чистить `ros2 daemon stop`.
+  В `pkill -f` паттерне первую букву брать в скобки (`[l]aunch`), иначе шаблон
+  совпадает с собственным `docker exec bash -c "...launch..."` и сессия убивает
+  себя (exit 137, повтор 2026-11-27).
 - `ros2 bag record -o <dir>` отказывается писать в СУЩЕСТВУЮЩИЙ каталог
   (exit 1, launch это молча прячет) — bag_dir должен отсутствовать.
 - `ros2 ... | head` даёт BrokenPipeError в трейсе ros2cli — безвредно, но лучше
@@ -165,9 +205,113 @@ https://ros.lms.ci.nsu.ru/course
 - ros2-pr05: `pose_relay` (best_effort), `pose_sink`, `course_bringup/patrol.launch.py`
   (namespace, IfCondition, mcap), config/qos-overrides.yaml.
 - ros2-pr06: `course_description` — `vehicle.urdf.xacro` + `rsp.launch.py`; evidence tf-qos.
-- ПР07 (не выполнена): файла плана нет (PLANS.md удалён), план восстанавливать со
-  страницы курса pr07; риск — headless EGL без GPU, план Б через X11; потребуются
-  `ros-humble-ros-gz`, `ros-humble-ackermann-msgs`.
+- ПР07 (выполнена 2026-11-27, контейнер `pr07-humble`): пакет `course_simulation`
+  (headless launch + адаптеры + bridge-конфиги), bag `ros2-pr07/fixtures/pr07-sensors`
+  (mcap 44 с sim, вход ПР08, в gitignore). Headless EGL работает без GPU:
+  `unset DISPLAY` + OGRE2/swrast (EGL_PLATFORM=surfaceless в launch при пустом DISPLAY).
+- ПР08 (выполнена 2026-11-27, контейнер `pr08-humble`, домен 15): пакет
+  `localization_case` (ament_cmake): `launch/localization.launch.py`
+  (map_server+amcl+lifecycle_manager, аргументы `map`, `params_file`),
+  `config/amcl.yaml` (эталон кита, не правится) + `config/amcl-defect.yaml`
+  (`base_frame_id: chassis`, помечен BROKEN), `scripts/measure_localization.py`
+  (метрики по `/clock`: 10 tf-запросов map→odom в sim-секунду, окно 20 с после
+  warmup 10 с), 14 pytest. `src/course_description|course_simulation` — симлинки
+  на ПР06/ПР07 (собираются в свой build/install). Вход — СВОЯ запись движения
+  `fixtures/pr08-run3` (mcap 41.9 с, `record_motion3.sh`), НЕ pr07-sensors.
+- ПР09 (выполнена 2026-11-28, контейнер `pr09-humble`, домен 18): пакет
+  `perception_baseline` (ament_python): `detector.py` (netpbm P2/P3/P5/P6,
+  связные красные области, пинхол-проекция — порт evaluator кита без диска),
+  `perception_node.py` (Image+depth → Detection2DArray/3DArray + DiagnosticArray;
+  пара по stamp, depth_wait_s; при отказе 3D пустой с причиной zero/missing_depth,
+  stamp/frame_mismatch, 2D живая), `tools/send_fixture_pair.py`. Метрики:
+  evaluator кита, F1 1.0(утекающее разбиение)→0.5(по split-contract).
+- ПР10 (выполнена 2026-11-28, контейнер `pr10-humble`, домен 19):
+  `robotics_course_interfaces` (rosidl msg SceneDescription) + `scene_adapter`
+  (ament_python): contract.py (jsonschema→abstain→канонический unknown→
+  5-компонентный SHA-256 ключ), mapping.py (таблица JSON↔ROS), нода
+  mock/cache/live → /perception/scene; 37 pytest; live без backend = ошибка.
+  Проектная ступень PID/AutoRace — вне зачёта (командный репозиторий).
+- ПР11 (выполнена 2026-11-28, БЕЗ ROS): `ros2-pr11/labs/pr11/train.py`
+  Q-learning (α=0.2, γ=0.95, 2000 ep, Random(12), ε=max(.05,1−i/1200)),
+  unittest (переход seed=12; 1.20/1.96), evaluate: Q 10/10 vs straight 6/10.
+  Среда/оценщик — kit rl_intro, не в git.
+- ГРАБЛИ ПР10:
+  1. rosidl-класс не модуль: `to_ros(raw, SceneDescription)` — брать
+     `getattr(mod, 'SceneDescription', mod)`; иначе «type object has no
+     attribute 'SceneDescription'».
+  2. float32-поля ROS: int 0 в confidence → AssertionError при присваивании;
+     конверсия чисел через float() в таблице маппинга; обратное сравнение —
+     допуск 1e-6.
+  3. pub на кастомный тип из НЕустановленного в других окнах workspace:
+     ros2cli daemon держит старый кэш топиков — ros2 daemon stop перед
+     live-показом, иначе echo «does not appear to be published yet» при живом
+     издателе.
+  4. Одиночная публикация (once) тонет в discovery: для живого эхо публиковать
+     циклом до ~40 с (как send_fixture_pair в ПР09).
+  5. ament_python: маркер resource/<pkg> — обычный пустой ФАЙЛ (не каталог).
+- ГРАБЛИ ПР11:
+  1. Терминальные состояния вне таблицы (remaining=0, |offset|>3): maxQ(s')
+     читать ТОЛЬКО при terminated=False, иначе IndexError на первом эпизоде.
+  2. unittest discover требует `tests/__init__.py` (неимпортируемый каталог =
+     ImportError start dir).
+- ГРАБЛИ ПР08 (все стоили живых прогонов):
+  1. AMCL Humble подписан на относительный `odom` (→`/odom`), в записи она на
+     `/vehicle/odom` → фильтр не обновляется никогда, но `map→odom` в tf ЕСТЬ
+     от стартовой позы: доступность 200/200 при мёртвом фильтре и 1 сообщении
+     `/amcl_pose` (transient_local). Лечится в launch: `remappings=[('odom',
+     '/vehicle/odom')]` + `{'odom_topic': ...}` (профиль обязательный).
+  2. `transform_tolerance: 0.2` из профиля + MessageFilter AMCL при RTF≈0.5
+     молча роняет все сканы (ни одного WARN). В launch переопределён на 2.0.
+  3. Стоячая запись = нули в метриках: при `odom x≡0` частицы не перевешиваются,
+     `/amcl_pose` не приходит. bag ОБЯЗАТЕЛЬНО валидировать читалкой
+     (`record_motion3.sh`: живой гейт «проехал ≥7 м» + разбор mcap на рост x в
+     окне 10–30 с). `pgrep -af` показывает мёртвые `[python3] <defunct>` — не
+     признак живого процесса.
+  4. `/amcl_pose` издатель RELIABLE+TRANSIENT_LOCAL: сразу после подписки
+     отдаёт ОДНО залаченное сообщение — «эхо есть» не доказательство живого
+     фильтра; считать надо свежие штампы (best_effort-подписчик совместим и
+     получает всё).
+  5. Humble `rosbag2_py.SequentialReader`: методы `open()` → `set_filter()` →
+     `has_next()/read_next()` (нет `read_messages`/`read_sequence`); `open()`
+     раньше `set_filter` — иначе RuntimeError.
+  6. ros2 CLI: `--log-level` у `ros2 launch` идёт ДО имени пакета; параметр
+     `__log_level` у рантайм-нод не объявлен (`ros2 param set` не работает).
+- ГРАБЛИ ПР09:
+  1. Fixture-изображения — ASCII netpbm (P3/P2), а не бинарные P6/P5 — парсер
+     обязан поддерживать оба формата.
+  2. Humble vision_msgs: у `Pose2D` поля `position`+`theta` (не x/y), у
+     `ObjectHypothesis` — `class_id: string` (в Lyrical class_name); сверять
+     `get_fields_and_field_types()` в контейнере.
+  3. `DiagnosticStatus.level` — uint8 → в rclpy это `bytes` (`b'\x01' != 1`);
+     сравнивать `int.from_bytes(st.level, 'little')`.
+  4. Одиночная 2-секундная подача кадра не успевает за discovery ros2cli:
+     `echo --once` с exit=124 и пустым выводом = гонка, не поломка; в прогоне
+     подачу повторять циклом (send_fixture_pair сам шлёт ~2 с).
+  5. ament_python требует пустой маркер `resource/<pkg>` — иначе colcon
+     «can't copy …/resource/<pkg>».
+  6. Параметры, читаемые в `__init__` ноды, нельзя передать set_parameters
+     после конструктора — нужен аргумент конструктора (тесты) или --ros-args.
+- Humble ros_gz 0.244 (Fortress): CLI — `ign`, не `gz`; плагины `gz-sim-*` в SDF
+  грузятся (есть симлинки ignition-gazebo-*). `qos_profile` из bridge.yaml НЕ
+  применяется (topic info -v показывал RELIABLE) — сенсорный best_effort задавать
+  `qos_overrides./<topic>.publisher.*` отдельным params-файлом launch.
+  `bridge_types` пустой, `gz topic -i` в Fortress печатает publishers без Type.
+- Humble rclpy: не присваивать `self._clock` в нодах (затирает ROSClock узла →
+  create_timer падает 'NoneType' has no attribute 'handle'); TransformBroadcaster —
+  `sendTransform` (Lyrical: `send_transform`).
+- ament_python c console_scripts ОБЯЗАТЕлен setup.cfg с install_scripts — без него
+  скрипты в install/bin, launch падает «libexec directory does not exist».
+- RTF~0.5 софт-рендера: `--use-sim-time` bag 30 sim-секунд ≈ 60–150 real;
+  `ros2 bag info` писать ПОСЛЕ полной финализации (bag ещё писался → «does not
+  exist»); hz ниже заявленных из-за RTF — объяснять, не «чинить».
+- Развели PR07-evidence по прогонам: headless.txt перезаписывается каждым launch-опытом,
+  дефектные прогоны — отдельные логи headless-broken/fixed.txt.
+- Живые прогоны разных практик на одном домене и docker bridge = ОДИН DDS-граф:
+  у ПР06/ПР07 глобальные /tf, /tf_static, /clock, /robot_description и одноимённый
+  rsp ловятся друг у друга (в pr02-humble был виден rsp от pr07-запуска, 2026-11-27).
+  Устранено разведением по доменам («Изоляция лаб по доменам»); и теперь: перед
+  запуском `ros2 node list` на домене лабы обязан быть ПУСТЫМ (не «повтори»),
+  после — SIGINT всей цепочки до нуля.
 
 ## Комплектность для сдачи (аудит 2026-11-27)
 
@@ -178,7 +322,8 @@ https://ros.lms.ci.nsu.ru/course
   py-синтаксис, AI_USAGE, анти-артефакты) + зеркальные workflow `.github/workflows/submission.yml`
   и `.gitverse/workflows/submission.yml`; старый `.github/workflows/ci.yml` (layout ПР01) удалён.
   В ros2-pr02–pr06 локальных CI по-прежнему нет — не требуется, проверка корневая.
-- `term.sh` есть только в ros2-pr02 (шаблон окон).
+- `term.sh` в ros2-pr02 (шаблон), ros2-pr06 и ros2-pr07 — каждое окно в своём
+  контейнере, workspace и со своим доменом (см. «Изоляция лаб по доменам»).
 - ros2-pr01 с 2026-11-27 — обычные файлы в этом репозитории (вложенный .git скрыт;
   история зеркала — на gitverse.ru/virusapex/ros2-pr01, бэкап .git в /tmp).
 - build/install/log и .pytest_cache/__pycache__ — игнор добавлен во все `ros2-pr0*/.gitignore`
@@ -192,7 +337,11 @@ export DOCKER_HOST=unix:///run/docker.sock
 docker exec pr02-humble bash -c "pkill -INT -f launch; pkill -INT -f rviz2; sleep 3; \
   pkill -9 -f 'robot_state_publisher|turtlesim_node|turtle_teleop_key|pose_relay|pose_sink|patrol|rviz2|topic pub|bag record|bag play'; true"
 docker exec pr01-humble bash -c "pkill -9 -f 'turtlesim|teleop|topic pub'; true"
-docker stop pr01-humble pr02-humble        # контейнеры — по желанию; ROS внутри них тогда тоже спит
+docker exec pr07-humble bash -c "pkill -INT -f '[l]aunch'; sleep 5; pkill -9 -f '[i]gn gazebo'; true"
+docker exec pr08-humble bash -c "pkill -INT -f '[l]aunch|[b]ag play|[m]easure_loc'; sleep 4; pkill -9 -f '[a]mcl|[m]ap_server|[l]ifecycle_m'; true"
+docker exec pr09-humble bash -c "pkill -INT -f '[p]erception_node'; sleep 3; pkill -9 -f '[s]end_fixture'; true"
+docker exec pr10-humble bash -c "pkill -INT -f '[s]cene_adapter'; sleep 3; ros2 daemon stop; true"
+docker stop pr01-humble pr02-humble pr07-humble pr08-humble pr09-humble pr10-humble   # контейнеры — по желанию; ROS внутри них тогда тоже спит
 ```
 
 Проверить: `hyprctl clients | grep -iE 'turtle|rviz'` — окон нет; `docker ps` — статус.

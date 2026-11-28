@@ -51,7 +51,7 @@ container» (контейнера ещё никогда не было). Кома
 
 ```bash
 docker run -d --name pr02-humble \
-  -e ROS_DOMAIN_ID=16 -e DISPLAY -v /tmp/.X11-unix:/tmp/.X11-unix \
+  -e ROS_DOMAIN_ID=12 -e DISPLAY -v /tmp/.X11-unix:/tmp/.X11-unix \
   -v "$PWD:/work" -w /work osrf/ros:humble-desktop-full sleep infinity
 ```
 
@@ -68,7 +68,7 @@ docker exec pr02-humble apt-get install -y ros-humble-rosbag2-storage-mcap
 
 Окна A/B/C — по одному на каждое, всё ещё на **хосте**. Шаблон окон общий с
 ПР02: внутри окна уже выполнены `source /opt/ros/humble/setup.bash`,
-`export ROS_DOMAIN_ID=16`, `cd /work/ros2-pr02` и условный
+`export ROS_DOMAIN_ID=12`, `cd /work/ros2-pr02` и условный
 `source install/setup.bash` от ПР02 — поэтому каждый блок ниже сам делает
 `cd /work/ros2-pr05`:
 
@@ -101,7 +101,7 @@ docker exec -it pr02-humble bash
 
 ```bash
 source /opt/ros/humble/setup.bash
-export ROS_DOMAIN_ID=16
+export ROS_DOMAIN_ID=12
 cd /work/ros2-pr05
 [ -f install/setup.bash ] && source install/setup.bash || echo "install/ нет — сначала раздел 1"
 ```

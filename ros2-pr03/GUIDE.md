@@ -53,7 +53,7 @@ docker start pr02-humble             # поднять готовый конте�
 
 Заголовки окон — `PR02 A/B/C`: это косметика, для ПР03 те же окна и тот же
 контейнер. Внутри каждого окна уже выполнены `source /opt/ros/humble/setup.bash`,
-`export ROS_DOMAIN_ID=16`, `cd /work/ros2-pr02` и условный
+`export ROS_DOMAIN_ID=12`, `cd /work/ros2-pr02` и условный
 `source install/setup.bash`; строка «install/ нет — …» в свежем окне —
 подсказка про workspace ПР02, для ПР03 она не важна. Каждый запускаемый блок
 этого GUIDE сам делает `cd` в нужный workspace и `source install/setup.bash`,
@@ -67,7 +67,7 @@ docker exec -it pr02-humble bash
 
 ```bash
 source /opt/ros/humble/setup.bash
-export ROS_DOMAIN_ID=16
+export ROS_DOMAIN_ID=12
 cd /work/ros2-pr02
 [ -f install/setup.bash ] && source install/setup.bash || echo "workspace ПР02 не собран — для ПР03 не важно"
 ```

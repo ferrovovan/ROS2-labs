@@ -1,7 +1,7 @@
 # ПР02. Пакет turtle_bringup, launch и доставка команд через CLI
 
 Workspace — `ros2-pr02/` (корень папки = workspace colcon), контейнер
-`osrf/ros:humble-desktop-full` (`pr02-humble`), домен `ROS_DOMAIN_ID=16`.
+`osrf/ros:humble-desktop-full` (`pr02-humble`), домен `ROS_DOMAIN_ID=12`.
 Полный набор команд для повторения — в [GUIDE.md](GUIDE.md).
 
 ## Что сделано

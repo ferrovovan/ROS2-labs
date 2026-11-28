@@ -43,7 +43,7 @@ container» (контейнера ещё никогда не было). Кома
 
 ```bash
 docker run -d --name pr02-humble \
-  -e ROS_DOMAIN_ID=16 -e DISPLAY -v /tmp/.X11-unix:/tmp/.X11-unix \
+  -e ROS_DOMAIN_ID=12 -e DISPLAY -v /tmp/.X11-unix:/tmp/.X11-unix \
   -v "$PWD:/work" -w /work osrf/ros:humble-desktop-full sleep infinity
 ```
 
@@ -74,7 +74,7 @@ docker exec -it pr02-humble bash
 
 ```bash
 source /opt/ros/humble/setup.bash
-export ROS_DOMAIN_ID=16
+export ROS_DOMAIN_ID=12
 cd /work/ros2-pr02
 [ -f install/setup.bash ] && source install/setup.bash || echo "install/ нет — сначала раздел 2"
 ```
