@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "/work/ros2-pr09/install/perception_baseline/lib/perception_baseline/perception_node", line 33, in <module>
+    sys.exit(load_entry_point('perception-baseline', 'console_scripts', 'perception_node')())
+  File "/work/ros2-pr09/build/perception_baseline/perception_baseline/perception_node.py", line 222, in main
+    rclpy.shutdown()
+  File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/__init__.py", line 130, in shutdown
+    _shutdown(context=context)
+  File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/utilities.py", line 58, in shutdown
+    return context.shutdown()
+  File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/context.py", line 102, in shutdown
+    self.__context.shutdown()
+rclpy._rclpy_pybind11.RCLError: failed to shutdown: rcl_shutdown already called on the given context, at ./src/rcl/init.c:241
+[ros2run]: Process exited with failure 1
+A_EXIT=1

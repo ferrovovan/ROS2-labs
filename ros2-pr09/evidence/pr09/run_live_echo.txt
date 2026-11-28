@@ -1,0 +1,10 @@
+=== send log ===
+[INFO] [1795832626.945732123] [fixture_sender]: sample-06 published: 2 detections expected
+=== 2d frame ===
+  frame_id: camera_optical_frame
+=== 3d ===
+          x: -0.4375
+          z: 1.0
+          x: 0.0
+          z: 0.0
+=== status ===

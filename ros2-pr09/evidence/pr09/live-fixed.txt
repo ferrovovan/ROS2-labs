@@ -1,0 +1,314 @@
+== detections_2d ==
+header:
+  stamp:
+    sec: 1795831797
+    nanosec: 20609023
+  frame_id: camera_optical_frame
+detections:
+- header:
+    stamp:
+      sec: 1795831797
+      nanosec: 20609023
+    frame_id: camera_optical_frame
+  results:
+  - hypothesis:
+      class_id: cone
+      score: 1.0
+    pose:
+      pose:
+        position:
+          x: 0.0
+          y: 0.0
+          z: 0.0
+        orientation:
+          x: 0.0
+          y: 0.0
+          z: 0.0
+          w: 1.0
+      covariance:
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+  bbox:
+    center:
+      position:
+        x: 0.5
+        y: 1.0
+      theta: 0.0
+    size_x: 1.0
+    size_y: 2.0
+  id: '0'
+- header:
+    stamp:
+      sec: 1795831797
+      nanosec: 20609023
+    frame_id: camera_optical_frame
+  results:
+  - hypothesis:
+      class_id: cone
+      score: 1.0
+    pose:
+      pose:
+        position:
+          x: 0.0
+          y: 0.0
+          z: 0.0
+        orientation:
+          x: 0.0
+          y: 0.0
+          z: 0.0
+          w: 1.0
+      covariance:
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+  bbox:
+    center:
+      position:
+        x: 5.0
+        y: 4.0
+      theta: 0.0
+    size_x: 2.0
+    size_y: 2.0
+  id: '1'
+---
+exit=0
+== objects_3d ==
+header:
+  stamp:
+    sec: 1795831797
+    nanosec: 20609023
+  frame_id: camera_optical_frame
+detections:
+- header:
+    stamp:
+      sec: 1795831797
+      nanosec: 20609023
+    frame_id: camera_optical_frame
+  results:
+  - hypothesis:
+      class_id: cone
+      score: 1.0
+    pose:
+      pose:
+        position:
+          x: -0.4375
+          y: -0.1875
+          z: 1.0
+        orientation:
+          x: 0.0
+          y: 0.0
+          z: 0.0
+          w: 1.0
+      covariance:
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+  bbox:
+    center:
+      position:
+        x: -0.4375
+        y: -0.1875
+        z: 1.0
+      orientation:
+        x: 0.0
+        y: 0.0
+        z: 0.0
+        w: 1.0
+    size:
+      x: 0.0
+      y: 0.0
+      z: 0.0
+  id: '0'
+- header:
+    stamp:
+      sec: 1795831797
+      nanosec: 20609023
+    frame_id: camera_optical_frame
+  results:
+  - hypothesis:
+      class_id: cone
+      score: 1.0
+    pose:
+      pose:
+        position:
+          x: 0.1875
+          y: 0.1875
+          z: 1.0
+        orientation:
+          x: 0.0
+          y: 0.0
+          z: 0.0
+          w: 1.0
+      covariance:
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+  bbox:
+    center:
+      position:
+        x: 0.1875
+        y: 0.1875
+        z: 1.0
+      orientation:
+        x: 0.0
+        y: 0.0
+        z: 0.0
+        w: 1.0
+    size:
+      x: 0.0
+      y: 0.0
+      z: 0.0
+  id: '1'
+---
+exit=0
+== status ==
+header:
+  stamp:
+    sec: 1795831797
+    nanosec: 20609023
+  frame_id: camera_optical_frame
+status:
+- level: "\0"
+  name: perception_baseline/objects_3d
+  message: 3D ok
+  hardware_id: pr09-synthetic-camera
+  values:
+  - key: reason
+    value: ok
+  - key: convention
+    value: center=surface point on bbox-center ray; size/orientation not estimated
+---
+exit=0
