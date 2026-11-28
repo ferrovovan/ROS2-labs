@@ -98,5 +98,56 @@
   совпали побитово; exit=124/0 до/после дефекта; ros2 bag info: 44.4 с sim,
   7 топиков ненулевые; комплектность по манифесту PR07.
 
+## PR08
+
+- Использован ИИ: да (`ai_used: true`).
+- Модель и версия: qwen3.8-flash-next (CLI-агент DeepSeek Harness).
+- Затронутые компоненты: `ros2-pr08/src/localization_case`
+  (localization.launch.py, config/amcl.yaml + amcl-defect.yaml,
+  measure_localization.py, тесты), `record_motion3.sh`/`run_defect.sh`/
+  `run_fixed.sh`, `evidence/pr08/{tf,localization.json,schema-check.txt,
+  measure_result.json,defect-*.txt,tests.txt,map.*}`, GUIDE.md, README.md,
+  term.sh.
+- Характер помощи: пакет локализации по контракту курса с нуля; измерение
+  доступности tf map→odom и ковариации по симуляционному времени; запись
+  движения со своей валидацией; разбор ложно-зелёной доступности (AMCL
+  слушает /odom, а не /vehicle/odom; transform_tolerance при RTF<1; стоячая
+  запись обнуляет фильтр).
+- Как проверено: colcon test 14 passed; живой replay: tf_availability 1.0
+  (200/200), 49 поз AMCL в окне, медиана cov 0.0517 м2; validate_localization.py
+  — «схема, метрики и SHA-256 карты корректны»; дефект chassis наблюдаем
+  (defect-symptom.txt) и снят возвратом base_link.
+
 Полные чаты и личные промпты не прикладываются. Не включайте ключи, секреты,
 персональные данные и hidden tests.
+## PR09
+
+- Использован ИИ: да (`ai_used: true`).
+- Модель и версия: qwen3.8-flash-next (CLI-агент DeepSeek Harness).
+- Что делал ИИ: написал пакет perception_baseline (чистое ядро netpbm/детектор/
+  проекция + ROS-нода 2D/3D/диагностика), ROS-тесты (8), GUIDE/README; прогнал
+  evaluator кита на утекающем и исправленном разбиении, живой ROS-показ пары
+  RGB/depth в контейнере pr09-humble (домен 18).
+- Что проверял человек: цифры отчёта (F1 1.0 → 0.5), разбор ошибок в errors.md,
+  состав сдачи.
+
+## PR10
+
+- Использован ИИ: да (`ai_used: true`).
+- Модель и версия: qwen3.8-flash-next (CLI-агент DeepSeek Harness).
+- Что делал ИИ: написал пакеты robotics_course_interfaces и scene_adapter
+  (контракт-ядро, таблица JSON↔ROS, нода mock/cache/live, 37 pytest), GUIDE;
+  прогнал offline-тесты и живой ROS-показ в контейнере pr10-humble (домен 19);
+  воспроизвёл и исправил коллизию дефектного ключа кэша.
+- Что проверял человек: содержимое evidence/pr10 (schema-check, abstain.md,
+  живые эхо valid/unknown), состав сдачи.
+
+## PR11
+
+- Использован ИИ: да (`ai_used: true`).
+- Модель и версия: qwen3.8-flash-next (CLI-агент DeepSeek Harness).
+- Что делал ИИ: реализовал train.py (ε-жадное Q-learning по параметрам
+  условия), unittest-тесты (эталонный переход, 1.20/1.96), прогнал обучение и
+  evaluate.py (10/10 финишей), написал interpretation.md.
+- Что проверял человек: цифры evaluation.json, разбор в interpretation.md.
+

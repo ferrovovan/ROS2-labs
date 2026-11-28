@@ -1,0 +1,11 @@
+test_first_transition_seed12 (test_qlearning.TestEnvTransition.test_first_transition_seed12) ... ok
+test_off_lane_terminates_with_penalty (test_qlearning.TestEnvTransition.test_off_lane_terminates_with_penalty) ... ok
+test_epsilon_schedule (test_qlearning.TestPolicy.test_epsilon_schedule) ... ok
+test_greedy_ties_pick_first_action (test_qlearning.TestPolicy.test_greedy_ties_pick_first_action) ... ok
+test_terminated_ignores_bootstrap (test_qlearning.TestQUpdate.test_terminated_ignores_bootstrap) ... ok
+test_truncated_bootstraps (test_qlearning.TestQUpdate.test_truncated_bootstraps) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.001s
+
+OK
